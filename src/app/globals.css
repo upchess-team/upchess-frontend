@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+@theme {
+  --color-board: #f5f5f2;
+  --color-line: #e3e3df;
+  --color-ink: #262522;
+  --color-muted: #77756f;
+  --color-win: #769656;
+  --color-loss: #c4514e;
+  --font-club:
+    "Segoe UI Rounded", "Arial Rounded MT Bold", "Malgun Gothic",
+    "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+}

@@ -6,7 +6,9 @@ import "./globals.css";
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko">
-      <body><Providers>{children}</Providers></body>
+      <body className="bg-board font-club leading-normal text-ink">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
