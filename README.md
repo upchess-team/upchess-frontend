@@ -28,5 +28,6 @@ pnpm build
 ## 폴더 구조
 
 - src/app에는 페이지, 레이아웃, 전역 스타일과 Provider를 둡니다.
-- src/features에는 기능별 UI와 조회·수정 로직을 둡니다.
+- src/app/_components에는 홈 화면 컴포넌트와 화면 전용 훅을 둡니다.
+- src/domains에는 클럽 업무 규칙과 세션·클럽 API를 둡니다. 각 도메인의 api/queries.ts에서 queryOptions로 조회 키와 조회 함수를 함께 정의합니다.
 - src/shared/api에는 API 클라이언트와 생성된 타입을, src/shared/ui에는 공통 UI를 둡니다.
