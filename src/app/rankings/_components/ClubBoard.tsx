@@ -73,7 +73,7 @@ export function ClubBoard() {
     ranking.error instanceof ApiError &&
     [401, 403].includes(ranking.error.status);
   return (
-    <main className="mx-auto flex min-h-screen max-w-[1540px] flex-col justify-center px-[18px] py-12 max-[901px]:px-3 max-[901px]:py-6 min-[1500px]:py-6">
+    <div className="mx-auto flex w-full max-w-[1540px] flex-1 flex-col justify-center px-[18px] py-12 max-[901px]:px-3 max-[901px]:py-6 min-[1500px]:py-6">
       <header className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 className="text-4xl font-bold tracking-[-1px] max-[901px]:text-[clamp(21px,5vw,36px)]">
@@ -269,6 +269,6 @@ export function ClubBoard() {
       {dialog === "settings" && admin && (
         <Settings accountId={user.id} close={() => setDialog(null)} />
       )}
-    </main>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
-import { ClubBoard } from "./_components/ClubBoard";
+import { redirect } from "next/navigation";
 
-/** 클럽의 실제 랭킹과 승급 대기 현황을 첫 화면에 표시한다. */
+/** 기존 홈 주소로 방문해도 클럽 랭킹을 볼 수 있게 한다. */
 export default function HomePage() {
-  return <ClubBoard />;
+  redirect("/rankings");
 }

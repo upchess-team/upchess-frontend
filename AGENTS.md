@@ -1,30 +1,24 @@
 ## 프로젝트 아키텍처
 
+이 항목에는 여러 기능에 공통으로 적용되는 폴더 구조와 각 계층의 책임만 기록한다.
+
 ```text
-upchess-frontend/
 ├── src/
-│   ├── app/                    # Next.js App Router 진입점
-│   │   ├── layout.tsx          # 루트 레이아웃
-│   │   ├── page.tsx            # 홈 경로(/)에서 ClubBoard 렌더링
-│   │   ├── providers.tsx       # TanStack Query 설정
-│   │   ├── globals.css         # 전역 스타일
-│   │   └── _components/       # 홈 보드와 대화상자, 화면 전용 훅
-│   ├── domains/
-│   │   ├── club/
-│   │   │   ├── api/           # 선수, 랭킹, 경기, 승급전 조회와 변경
-│   │   │   └── model/         # 경기 결과와 대국일 규칙
-│   │   └── session/api/       # 인증과 프로필 조회
-│   └── shared/
-│       ├── api/
-│       │   ├── client.ts       # API 요청과 인증 세션 처리
-│       │   └── schema.d.ts     # 백엔드 OpenAPI 명세에서 생성한 타입
-│       └── ui/                 # 공통 대화상자와 폼 스타일
-├── public/
-│   └── tiers/                  # 랭킹 보드에 표시하는 티어 이미지
-├── scripts/
-│   └── generate-api.mjs        # schema.d.ts 갱신 스크립트
-└── design-decisions/           # 색상과 로고 등 디자인 결정 기록
-    └── assets/brand/           # 브랜드 로고 원본
+│   ├── app/                      # 라우팅과 레이아웃
+│   │   ├── _components/          # 여러 라우트가 공유하는 화면 구성
+│   │   └── <라우트>/
+│   │       └── _components/      # 해당 라우트의 컴포넌트와 훅
+│   ├── domains/<도메인>/
+│   │   ├── api/                  # 업무별 조회와 변경 요청
+│   │   ├── model/                # 업무 규칙과 타입
+│   │   └── ui/                   # 여러 화면에서 재사용하는 업무 UI
+│   └── shared/                   # 업무에 의존하지 않는 공용 코드
+│       ├── api/                  # API 클라이언트와 계약 타입
+│       ├── lib/                  # 공용 함수와 훅
+│       └── ui/                   # 공용 UI
+├── public/                       # 정적 자산
+├── scripts/                      # 개발 자동화
+└── design-decisions/             # 디자인 결정 기록
 ```
 
 <!-- DESIGN-DECISIONS:START -->
