@@ -4,8 +4,8 @@ import Link from "next/link";
 export function SiteHeader() {
   return (
     <header className="border-b border-line bg-white">
-      <div className="mx-auto flex max-w-[1540px] items-center justify-between px-[18px] py-3 max-[901px]:px-3">
-        <Link href="/" className="font-bold" aria-label="UPCHESS 홈">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-3 sm:px-6 py-3">
+        <Link href="/" className="font-extrabold tracking-tight" aria-label="UPCHESS 홈">
           UPCHESS
         </Link>
         <nav aria-label="주 메뉴">

@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import clubLogo from "../../../../design-decisions/assets/brand/logo.png";
 import { buttonStyle } from "@/shared/ui/styles";
 
 import { useEffect, useState } from "react";
@@ -12,9 +14,7 @@ import { LoginDialog } from "./LoginDialog";
 import { Settings } from "./Settings";
 import { Promotions } from "./Promotions";
 
-const medalColors = ["text-[#c89b19]", "text-[#92979c]", "text-[#a96c3d]"];
-
-/** 공개 랭킹과 회원용 승급 현황을 원본 보드의 두 영역에 배치한다. */
+/** 공개 랭킹과 회원용 승급 현황을 화면 너비에 맞춰 배치한다. */
 export function ClubBoard() {
   const cache = useQueryClient();
   const [page, setPage] = useState(1);
@@ -73,14 +73,13 @@ export function ClubBoard() {
     ranking.error instanceof ApiError &&
     [401, 403].includes(ranking.error.status);
   return (
-    <div className="mx-auto flex w-full max-w-[1540px] flex-1 flex-col justify-center px-[18px] py-12 max-[901px]:px-3 max-[901px]:py-6 min-[1500px]:py-6">
-      <header className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-4xl font-bold tracking-[-1px] max-[901px]:text-[clamp(21px,5vw,36px)]">
-            UPCHESS CLUB RANKING
-          </h1>
+    <div className="mx-auto w-full max-w-7xl flex-1 px-3 py-5 sm:px-6 sm:py-10">
+      <header className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-brand-surface p-4 text-on-brand sm:p-6">
+        <div className="flex items-center gap-4">
+          <Image src={clubLogo} alt="" sizes="(min-width: 640px) 80px, 56px" className="size-14 rounded-md sm:size-20" />
+          <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">클럽 랭킹</h1>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm [&_button]:rounded-md [&_button]:text-ink">
           {admin && (
             <button
               className={`${buttonStyle} size-9 text-[13px]`}
@@ -92,7 +91,7 @@ export function ClubBoard() {
           )}
           {user ? (
             <>
-              <span>{user.nickname || user.email}</span>
+              <span className="wrap-anywhere">{user.nickname || user.email}</span>
               <button
                 className={buttonStyle}
                 onClick={signOut}
@@ -125,63 +124,50 @@ export function ClubBoard() {
           {logoutError}
         </p>
       )}
-      <div className="grid grid-cols-[minmax(0,1fr)_240px] gap-3.5 max-[901px]:grid-cols-1">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <section
-          className="overflow-hidden border border-line bg-white"
+          className="min-w-0 overflow-hidden rounded-xl border border-line bg-white"
           aria-label="클럽 랭킹"
         >
+          <div className="flex items-baseline justify-between gap-2 px-4 py-4 sm:px-6">
+            <h2 className="text-lg font-bold">선수 순위</h2>
+            {ranking.data && <span className="text-sm text-muted">총 {ranking.data.total}명</span>}
+          </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[610px] border-collapse text-left">
-              <thead className="text-base text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-4 [&_th]:py-3">
+            <table aria-label="선수 순위" className="w-full table-fixed border-collapse text-left tabular-nums">
+              <thead className="border-y border-line bg-board text-xs text-ink [&_th]:py-2.5">
                 <tr>
-                  <th className="w-16">#</th>
+                  <th className="w-10 text-center sm:w-16">순위</th>
                   <th>선수</th>
-                  <th className="w-32">티어</th>
-                  {["승", "무", "패"].map((v) => (
-                    <th className="w-[62px] text-center" key={v}>
-                      {v}
-                    </th>
+                  <th className="hidden w-32 md:table-cell">티어</th>
+                  {["승", "무", "패"].map((label) => (
+                    <th className="w-7 text-center sm:w-14" key={label}>{label}</th>
                   ))}
-                  <th className="w-[120px]">순위 변동</th>
+                  <th className="w-14 text-center sm:w-24">변동</th>
                 </tr>
               </thead>
-              <tbody className="text-[22px] [&_td]:px-3.5 [&_td]:py-4 [&_tr:not(:last-child)]:border-b [&_tr:not(:last-child)]:border-[#eeeeea]">
+              <tbody className="text-sm sm:text-base [&_td]:py-3 [&_tr:not(:last-child)]:border-b [&_tr:not(:last-child)]:border-line">
                 {ranking.data?.items.map((p) => (
                   <tr key={p.playerId}>
-                    <td
-                      className={
-                        p.rank <= 3
-                          ? `text-center text-[25px] font-extrabold ${medalColors[p.rank - 1]}`
-                          : "text-center"
-                      }
-                    >
-                      #{p.rank}
+                    <td className="text-center">
+                      <span className={p.rank <= 3 ? "inline-flex min-w-7 justify-center rounded-md bg-brand-surface px-1 py-0.5 font-bold text-on-brand" : "font-medium"}>
+                        {p.rank}
+                      </span>
                     </td>
                     <td>
-                      <div className="flex min-w-0 items-center gap-[3px]">
-                        <span className="whitespace-nowrap text-xl font-bold text-[#4a4946]">
-                          {p.name}
-                        </span>
-                        <img
-                          className="ml-px size-10 shrink-0 object-contain [&[alt=MASTER]]:h-[42px] [&[alt=MASTER]]:w-[50px]"
-                          src={`/tiers/${encodeURIComponent(p.tierCode)}.png`}
-                          alt={p.tierCode === "MASTER" ? "MASTER" : ""}
-                        />
+                      <div className="flex items-center gap-1.5 pr-1 sm:gap-3">
+                        <img className="size-6 shrink-0 object-contain sm:size-9" src={`/tiers/${encodeURIComponent(p.tierCode)}.png`} alt="" />
+                        <div className="min-w-0">
+                          <span className="block wrap-anywhere font-bold">{p.name}</span>
+                          <span className="block text-xs text-muted md:hidden">{p.tierCode.replaceAll("_", " ")}</span>
+                        </div>
                       </div>
                     </td>
-                    <td className="whitespace-nowrap text-base font-extrabold text-muted">
-                      {p.tierCode.replaceAll("_", " ")}
-                    </td>
-                    <td className="text-center font-extrabold text-win">
-                      {p.wins}
-                    </td>
-                    <td className="text-center font-extrabold text-[#666]">
-                      {p.draws}
-                    </td>
-                    <td className="text-center font-extrabold text-loss">
-                      {p.losses}
-                    </td>
-                    <td className="font-bold">
+                    <td className="hidden text-sm font-medium md:table-cell">{p.tierCode.replaceAll("_", " ")}</td>
+                    <td className="text-center font-semibold">{p.wins}</td>
+                    <td className="text-center">{p.draws}</td>
+                    <td className="text-center">{p.losses}</td>
+                    <td className="text-center text-xs font-semibold sm:text-sm">
                       {p.rankChange === null ? (
                         "기록 없음"
                       ) : p.rankChange === 0 ? (
@@ -223,7 +209,7 @@ export function ClubBoard() {
           )}
           {pages > 1 && (
             <nav
-              className="flex flex-wrap items-center gap-2 p-4"
+              className="flex flex-wrap items-center justify-center gap-4 border-t border-line p-3 text-sm tabular-nums"
               aria-label="랭킹 페이지"
             >
               <button
@@ -244,9 +230,9 @@ export function ClubBoard() {
             </nav>
           )}
         </section>
-        <aside className="self-start border border-line bg-white p-3">
-          <div className="mb-2.5 flex items-center justify-between">
-            <h2 className="text-[15px] font-bold">승급 대기자</h2>
+        <aside className="self-start rounded-xl border border-line bg-white p-4 sm:p-5">
+          <div className="mb-2 border-b border-line pb-3">
+            <h2 className="text-lg font-bold">승급 대기자</h2>
           </div>
           {user ? (
             <Promotions accountId={user.id} admin={admin} />

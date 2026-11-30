@@ -2,7 +2,7 @@
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto max-w-[1540px] px-[18px] py-3 text-sm max-[901px]:px-3">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 py-3 text-sm">
         UPCHESS CLUB
       </div>
     </footer>
