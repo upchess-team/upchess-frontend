@@ -41,7 +41,7 @@ export function Settings({
         {date && <span role="status">{date} 순위를 확정했습니다.</span>}
       </div>
       {action.error && (
-        <p className="my-3 wrap-anywhere text-[#9b322e]" role="alert">
+        <p className="my-3 wrap-anywhere text-error" role="alert">
           {action.error.message}
         </p>
       )}

@@ -133,7 +133,7 @@ export function Promotions({
             추첨 시작
           </button>
           {action.error && (
-            <p className="my-3 wrap-anywhere text-[#9b322e]" role="alert">
+            <p className="my-3 wrap-anywhere text-error" role="alert">
               {action.error.message}
             </p>
           )}
@@ -198,7 +198,7 @@ export function Promotions({
             대진 취소
           </button>
           {action.error && (
-            <p className="my-3 wrap-anywhere text-[#9b322e]" role="alert">
+            <p className="my-3 wrap-anywhere text-error" role="alert">
               {action.error.message}
             </p>
           )}

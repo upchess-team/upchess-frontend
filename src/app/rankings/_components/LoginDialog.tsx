@@ -81,7 +81,7 @@ export function LoginDialog({
           <small>비밀번호는 문자와 숫자만 사용해 15~30자로 입력하세요.</small>
         )}
         {error && (
-          <p className="my-3 wrap-anywhere text-[#9b322e]" role="alert">
+          <p className="my-3 wrap-anywhere text-error" role="alert">
             {error}
           </p>
         )}

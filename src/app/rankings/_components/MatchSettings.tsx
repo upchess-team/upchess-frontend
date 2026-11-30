@@ -82,12 +82,12 @@ export function MatchSettings({ accountId }: { accountId: string }) {
         <button className={buttonStyle}>경기 기록 추가</button>
       </form>
       {players.error && (
-        <p className="my-3 wrap-anywhere text-[#9b322e]" role="alert">
+        <p className="my-3 wrap-anywhere text-error" role="alert">
           {players.error.message}
         </p>
       )}
       {action.error && (
-        <p className="my-3 wrap-anywhere text-[#9b322e]" role="alert">
+        <p className="my-3 wrap-anywhere text-error" role="alert">
           {action.error.message}
         </p>
       )}
@@ -95,7 +95,7 @@ export function MatchSettings({ accountId }: { accountId: string }) {
       <h3 className="my-3 text-lg font-bold">경기 기록</h3>
       {matches.isPending && <p>불러오는 중…</p>}
       {matches.error && (
-        <p className="my-3 wrap-anywhere text-[#9b322e]" role="alert">
+        <p className="my-3 wrap-anywhere text-error" role="alert">
           {matches.error.message}
         </p>
       )}

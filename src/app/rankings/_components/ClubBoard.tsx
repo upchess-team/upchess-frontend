@@ -113,7 +113,7 @@ export function ClubBoard() {
         </div>
       </header>
       {session.error && (
-        <p className="my-3 wrap-anywhere text-[#9b322e]" role="alert">
+        <p className="my-3 wrap-anywhere text-error" role="alert">
           세션 확인 실패 · {session.error.message}{" "}
           <button className={buttonStyle} onClick={() => session.refetch()}>
             다시 확인
@@ -121,7 +121,7 @@ export function ClubBoard() {
         </p>
       )}
       {logoutError && (
-        <p className="my-3 wrap-anywhere text-[#9b322e]" role="alert">
+        <p className="my-3 wrap-anywhere text-error" role="alert">
           {logoutError}
         </p>
       )}
@@ -207,7 +207,7 @@ export function ClubBoard() {
             <p className="p-4">로그인하면 클럽 랭킹을 볼 수 있어요.</p>
           ) : (
             ranking.error && (
-              <p className="wrap-anywhere p-4 text-[#9b322e]" role="alert">
+              <p className="wrap-anywhere p-4 text-error" role="alert">
                 {ranking.error.message}{" "}
                 <button
                   className={buttonStyle}

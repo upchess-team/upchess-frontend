@@ -46,7 +46,7 @@ export function PlayerSettings({ accountId }: { accountId: string }) {
         <button className={buttonStyle}>선수 추가</button>
       </form>
       {players.error && (
-        <p className="my-3 wrap-anywhere text-[#9b322e]" role="alert">
+        <p className="my-3 wrap-anywhere text-error" role="alert">
           {players.error.message}
         </p>
       )}
@@ -92,7 +92,7 @@ export function PlayerSettings({ accountId }: { accountId: string }) {
             <button className={buttonStyle}>이름 저장</button>
           </form>
           {tiers.error && (
-            <p className="my-3 wrap-anywhere text-[#9b322e]" role="alert">
+            <p className="my-3 wrap-anywhere text-error" role="alert">
               {tiers.error.message}
             </p>
           )}
@@ -153,7 +153,7 @@ export function PlayerSettings({ accountId }: { accountId: string }) {
         </div>
       )}
       {action.error && (
-        <p className="my-3 wrap-anywhere text-[#9b322e]" role="alert">
+        <p className="my-3 wrap-anywhere text-error" role="alert">
           {action.error.message}
         </p>
       )}
