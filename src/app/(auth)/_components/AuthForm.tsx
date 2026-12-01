@@ -95,13 +95,13 @@ export function AuthForm({
             </Alert>
           )}
           <Button type="submit" disabled={pending}>
-            {pending ? "처리 중…" : registering ? "가입하기" : "Log in"}
+            {pending ? "처리 중…" : registering ? "가입하기" : "로그인"}
           </Button>
         </FieldGroup>
       </form>
       {registering ? (
         <Link className={buttonVariants({ variant: "outline" })} href="/login">
-          Log in
+          로그인
         </Link>
       ) : (
         <p className="flex flex-wrap items-center justify-center gap-x-1 text-sm text-muted-foreground">

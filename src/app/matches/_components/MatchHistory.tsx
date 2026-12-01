@@ -55,7 +55,7 @@ export function MatchHistory({ page }: { page: number }) {
           로그인하면 경기 기록을 볼 수 있어요.
         </EmptyDescription>
         <Link className={buttonVariants()} href="/login">
-          Log in
+          로그인
         </Link>
       </Empty>
     );
@@ -82,14 +82,18 @@ export function MatchHistory({ page }: { page: number }) {
             <TableBody>
               {items.map((match) => (
                 <TableRow key={match.id}>
-                  <TableCell className="font-medium">
+                  <TableCell className="py-4 font-medium tabular-nums">
                     <time dateTime={match.playedOn}>{match.playedOn}</time>
                   </TableCell>
                   <TableCell>
                     {match.matchType === "promotion" ? "승급전" : "일반전"}
                   </TableCell>
-                  <TableCell>{match.whiteName}</TableCell>
-                  <TableCell>{match.blackName}</TableCell>
+                  <TableCell className="min-w-28 max-w-64 whitespace-normal wrap-anywhere">
+                    {match.whiteName}
+                  </TableCell>
+                  <TableCell className="min-w-28 max-w-64 whitespace-normal wrap-anywhere">
+                    {match.blackName}
+                  </TableCell>
                   <TableCell className="text-right">
                     {results[match.result]}
                   </TableCell>

@@ -17,7 +17,7 @@ import {
   TableRow,
 } from "@/shared/ui/table";
 import { Button, buttonVariants } from "@/shared/ui/button";
-import { Item, ItemContent, ItemTitle, ItemActions } from "@/shared/ui/item";
+import { RecordPageHeader } from "../../_components/RecordPageHeader";
 import { SettingsIcon } from "lucide-react";
 
 import { useEffect, useState } from "react";
@@ -84,43 +84,30 @@ export function ClubBoard() {
     ranking.error instanceof ApiError &&
     [401, 403].includes(ranking.error.status);
   return (
-    <div className="grid gap-6">
-      <Item render={<header />}>
-        <ItemContent>
-          <ItemTitle>
-            <h1>클럽 랭킹</h1>
-          </ItemTitle>
-        </ItemContent>
-        <ItemActions className="min-w-0 flex-wrap">
-          {admin && (
-            <Button
-              size="icon"
-              aria-label="랭킹 설정"
-              variant="secondary"
-              onClick={() => setSettingsOpen(true)}
-            >
-              <SettingsIcon />
-            </Button>
-          )}
-          {user ? (
+    <div className="grid gap-8 py-8 sm:gap-12 sm:py-12">
+      <RecordPageHeader
+        title="클럽 랭킹"
+        description="선수들의 순위와 전적, 승급 현황을 확인하세요."
+        actions={
+          user && (
             <>
-              <span className="whitespace-normal wrap-anywhere">
-                {user.nickname || user.email}
-              </span>
+              {admin && (
+                <Button
+                  size="icon"
+                  aria-label="랭킹 설정"
+                  variant="secondary"
+                  onClick={() => setSettingsOpen(true)}
+                >
+                  <SettingsIcon />
+                </Button>
+              )}
               <Button variant="secondary" onClick={signOut} disabled={leaving}>
                 로그아웃
               </Button>
             </>
-          ) : (
-            <Link
-              className={buttonVariants({ variant: "secondary" })}
-              href="/login"
-            >
-              Log in
-            </Link>
-          )}
-        </ItemActions>
-      </Item>
+          )
+        }
+      />
       {session.error && (
         <StatusMessage state="error">
           세션 확인 실패 · {session.error.message}{" "}
@@ -130,7 +117,7 @@ export function ClubBoard() {
       {logoutError && (
         <StatusMessage state="error">{logoutError}</StatusMessage>
       )}
-      <div className="grid items-start gap-6 lg:grid-cols-3">
+      <div className="grid min-w-0 items-start gap-6 lg:grid-cols-3">
         <Card
           role="region"
           className="min-w-0 lg:col-span-2"
@@ -155,8 +142,12 @@ export function ClubBoard() {
               <TableBody>
                 {ranking.data?.items.map((p) => (
                   <TableRow key={p.playerId}>
-                    <TableCell className="font-medium">{p.rank}</TableCell>
-                    <TableCell>{p.name}</TableCell>
+                    <TableCell className="py-4 font-medium tabular-nums">
+                      {p.rank}
+                    </TableCell>
+                    <TableCell className="min-w-28 max-w-64 whitespace-normal wrap-anywhere">
+                      {p.name}
+                    </TableCell>
                     <TableCell>{p.tierCode.replaceAll("_", " ")}</TableCell>
                     <TableCell>{p.wins}</TableCell>
                     <TableCell>{p.draws}</TableCell>
@@ -182,7 +173,15 @@ export function ClubBoard() {
             <StatusMessage state="loading">랭킹을 불러오는 중…</StatusMessage>
           )}
           {privateBoard ? (
-            <StatusMessage>로그인하면 클럽 랭킹을 볼 수 있어요.</StatusMessage>
+            <StatusMessage>
+              로그인하면 클럽 랭킹을 볼 수 있어요.{" "}
+              <Link
+                href="/login"
+                className={buttonVariants({ variant: "link" })}
+              >
+                로그인
+              </Link>
+            </StatusMessage>
           ) : (
             ranking.error && (
               <StatusMessage state="error">
@@ -220,7 +219,7 @@ export function ClubBoard() {
             </Pagination>
           )}
         </Card>
-        <Card role="complementary" aria-label="승급 대기자">
+        <Card role="complementary" aria-label="승급 대기자" className="min-w-0">
           <CardHeader>
             <CardTitle>
               <h2>승급 대기자</h2>
@@ -232,6 +231,14 @@ export function ClubBoard() {
             ) : (
               <StatusMessage state={session.isPending ? "loading" : "empty"}>
                 {session.isPending ? "확인 중…" : "로그인 후 확인할 수 있어요."}
+                {!session.isPending && (
+                  <Link
+                    href="/login"
+                    className={buttonVariants({ variant: "link" })}
+                  >
+                    로그인
+                  </Link>
+                )}
               </StatusMessage>
             )}
           </CardContent>

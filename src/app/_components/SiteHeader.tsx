@@ -78,7 +78,7 @@ export function SiteHeader() {
               className: headerActionClass,
             })}
           >
-            Log in
+            로그인
           </Link>
         )}
       </div>
