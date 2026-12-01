@@ -78,7 +78,7 @@ export function LoginDialog({
           />
         </label>
         {registering && (
-          <small>비밀번호는 문자와 숫자만 사용해 15~30자로 입력하세요.</small>
+          <small>특수문자를 1개 이상 포함해 공백 없이 8~30자로 입력하세요.</small>
         )}
         {error && (
           <p className="my-3 wrap-anywhere text-error" role="alert">

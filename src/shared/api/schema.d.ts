@@ -746,9 +746,9 @@ export interface operations {
                     email: string;
                     /**
                      * Format: password
-                     * @description 15~30자. 한글을 포함한 문자와 숫자만 사용할 수 있습니다.
+                     * @description 8~30자. 공백 없이 특수문자를 1개 이상 포함해야 합니다.
                      */
-                    password: string;
+                    password: string & (string);
                 };
             };
         };
