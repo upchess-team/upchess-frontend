@@ -67,3 +67,16 @@
     @apply font-sans;
   }
 }
+
+/** 동작 줄이기를 선택한 사용자는 열림과 닫힘 상태를 전환 효과 없이 확인한다. */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="spinner"],
+  [data-slot="dialog-overlay"],
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-overlay"],
+  [data-slot="alert-dialog-content"],
+  [data-slot="select-content"] {
+    animation: none;
+    transition: none;
+  }
+}

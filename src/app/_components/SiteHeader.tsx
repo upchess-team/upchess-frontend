@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import clubLogo from "../../../design-decisions/assets/brand/logo.png";
+import { cn } from "cn";
 import { buttonVariants } from "@/shared/ui/button";
 import { Item, ItemActions, ItemContent, ItemMedia } from "@/shared/ui/item";
 
@@ -30,9 +31,11 @@ export function SiteHeader() {
                 key={href}
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
-                className={buttonVariants({
-                  variant: pathname === href ? "secondary" : "ghost",
-                })}
+                className={cn(
+                  buttonVariants({
+                    variant: pathname === href ? "outline" : "ghost",
+                  }),
+                )}
               >
                 {label}
               </Link>
