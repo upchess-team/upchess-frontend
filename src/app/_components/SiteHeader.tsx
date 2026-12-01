@@ -27,9 +27,10 @@ export function SiteHeader() {
         aria-label="UPCHESS 홈"
       >
         <BrandSymbol />
-        <span className="max-md:sr-only text-base font-semibold tracking-widest sm:text-xl">
-          UPCHESS
-        </span>
+        <span
+          aria-hidden="true"
+          className="hidden aspect-[4236/715] w-24 shrink-0 bg-current mask-[url('/hero/upchess.svg')] mask-contain mask-no-repeat md:block"
+        />
       </Link>
       <nav
         className="col-start-2 row-start-1 flex items-center justify-self-center"

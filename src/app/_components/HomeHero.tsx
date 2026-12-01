@@ -108,8 +108,8 @@ export function HomeHero() {
       className="relative -mt-20 flex min-h-[44rem] flex-col overflow-hidden pt-28 sm:-mt-26 sm:pt-36 lg:h-svh lg:min-h-[36rem] lg:max-h-[64rem] lg:justify-center lg:pt-0"
     >
       <div ref={copy} className="relative z-10 lg:w-1/2">
-        <h1 className="text-5xl font-semibold tracking-tight sm:text-7xl lg:text-8xl">
-          UPCHESS
+        <h1 className="aspect-[4236/715] w-52 max-w-full bg-foreground mask-[url('/hero/upchess.svg')] mask-contain mask-left mask-no-repeat sm:w-80 lg:w-104">
+          <span className="sr-only">UPCHESS</span>
         </h1>
         <p className="mt-5 text-xl leading-relaxed break-keep sm:text-2xl">
           부산 금정구의 주말 체스 클럽
