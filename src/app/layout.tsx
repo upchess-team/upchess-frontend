@@ -9,10 +9,10 @@ import "./globals.css";
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko">
-      <body className="flex min-h-dvh flex-col bg-board font-club leading-normal text-ink">
+      <body className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-4">
         <Providers>
           <SiteHeader />
-          <main className="flex flex-1 flex-col">{children}</main>
+          <main className="min-w-0 flex-1 py-4">{children}</main>
           <SiteFooter />
         </Providers>
       </body>

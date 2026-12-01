@@ -1,8 +1,24 @@
 "use client";
 
-import Image from "next/image";
-import clubLogo from "../../../../design-decisions/assets/brand/logo.png";
-import { buttonStyle } from "@/shared/ui/styles";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+} from "@/shared/ui/pagination";
+import { StatusMessage } from "@/shared/ui/StatusMessage";
+import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/shared/ui/table";
+import { Button } from "@/shared/ui/button";
+import { Item, ItemContent, ItemTitle, ItemActions } from "@/shared/ui/item";
+import { SettingsIcon } from "lucide-react";
 
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -71,175 +87,159 @@ export function ClubBoard() {
     ranking.error instanceof ApiError &&
     [401, 403].includes(ranking.error.status);
   return (
-    <div className="mx-auto w-full max-w-7xl flex-1 px-3 py-5 sm:px-6 sm:py-10">
-      <header className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-brand-surface p-4 text-on-brand sm:p-6">
-        <div className="flex items-center gap-4">
-          <Image src={clubLogo} alt="" sizes="(min-width: 640px) 80px, 56px" className="size-14 rounded-md sm:size-20" />
-          <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">클럽 랭킹</h1>
-        </div>
-        <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm [&_button]:rounded-md [&_button]:text-ink">
+    <div className="grid gap-6">
+      <Item render={<header />}>
+        <ItemContent>
+          <ItemTitle>
+            <h1>클럽 랭킹</h1>
+          </ItemTitle>
+        </ItemContent>
+        <ItemActions className="min-w-0 flex-wrap">
           {admin && (
-            <button
-              className={`${buttonStyle} size-9 text-[13px]`}
+            <Button
+              size="icon"
               aria-label="랭킹 설정"
+              variant="secondary"
               onClick={() => setDialog("settings")}
             >
-              ⚙
-            </button>
+              <SettingsIcon />
+            </Button>
           )}
           {user ? (
             <>
-              <span className="wrap-anywhere">{user.nickname || user.email}</span>
-              <button
-                className={buttonStyle}
-                onClick={signOut}
-                disabled={leaving}
-              >
+              <span className="whitespace-normal wrap-anywhere">
+                {user.nickname || user.email}
+              </span>
+              <Button variant="secondary" onClick={signOut} disabled={leaving}>
                 로그아웃
-              </button>
+              </Button>
             </>
           ) : (
-            <button
-              className={buttonStyle}
+            <Button
+              variant="secondary"
               onClick={() => setDialog("login")}
               disabled={session.isPending}
             >
               로그인
-            </button>
+            </Button>
           )}
-        </div>
-      </header>
+        </ItemActions>
+      </Item>
       {session.error && (
-        <p className="my-3 wrap-anywhere text-error" role="alert">
+        <StatusMessage state="error">
           세션 확인 실패 · {session.error.message}{" "}
-          <button className={buttonStyle} onClick={() => session.refetch()}>
-            다시 확인
-          </button>
-        </p>
+          <Button onClick={() => session.refetch()}>다시 확인</Button>
+        </StatusMessage>
       )}
       {logoutError && (
-        <p className="my-3 wrap-anywhere text-error" role="alert">
-          {logoutError}
-        </p>
+        <StatusMessage state="error">{logoutError}</StatusMessage>
       )}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_17rem]">
-        <section
-          className="min-w-0 overflow-hidden rounded-xl border border-line bg-white"
+      <div className="grid items-start gap-6 lg:grid-cols-3">
+        <Card
+          role="region"
+          className="min-w-0 lg:col-span-2"
           aria-label="클럽 랭킹"
         >
-          <div className="flex items-baseline justify-between gap-2 px-4 py-4 sm:px-6">
-            <h2 className="text-lg font-bold">선수 순위</h2>
-            {ranking.data && <span className="text-sm text-muted">총 {ranking.data.total}명</span>}
-          </div>
-          <div className="overflow-x-auto">
-            <table aria-label="선수 순위" className="w-full table-fixed border-collapse text-left tabular-nums">
-              <thead className="border-y border-line bg-board text-xs text-ink [&_th]:py-2.5">
-                <tr>
-                  <th className="w-10 text-center sm:w-16">순위</th>
-                  <th>선수</th>
-                  <th className="hidden w-32 md:table-cell">티어</th>
-                  {["승", "무", "패"].map((label) => (
-                    <th className="w-7 text-center sm:w-14" key={label}>{label}</th>
-                  ))}
-                  <th className="w-14 text-center sm:w-24">변동</th>
-                </tr>
-              </thead>
-              <tbody className="text-sm sm:text-base [&_td]:py-3 [&_tr:not(:last-child)]:border-b [&_tr:not(:last-child)]:border-line">
+          <CardContent>
+            <Table aria-label="선수 순위">
+              <TableCaption>
+                선수 순위{ranking.data && ` · 총 ${ranking.data.total}명`}
+              </TableCaption>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>순위</TableHead>
+                  <TableHead>선수</TableHead>
+                  <TableHead>티어</TableHead>
+                  <TableHead>승</TableHead>
+                  <TableHead>무</TableHead>
+                  <TableHead>패</TableHead>
+                  <TableHead className="text-right">변동</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {ranking.data?.items.map((p) => (
-                  <tr key={p.playerId}>
-                    <td className="text-center">
-                      <span className={p.rank <= 3 ? "inline-flex min-w-7 justify-center rounded-md bg-brand-surface px-1 py-0.5 font-bold text-on-brand" : "font-medium"}>
-                        {p.rank}
-                      </span>
-                    </td>
-                    <td>
-                      <div className="flex items-center gap-1.5 pr-1 sm:gap-3">
-                        <img className="size-6 shrink-0 object-contain sm:size-9" src={`/tiers/${encodeURIComponent(p.tierCode)}.png`} alt="" />
-                        <div className="min-w-0">
-                          <span className="block wrap-anywhere font-bold">{p.name}</span>
-                          <span className="block text-xs text-muted md:hidden">{p.tierCode.replaceAll("_", " ")}</span>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="hidden text-sm font-medium md:table-cell">{p.tierCode.replaceAll("_", " ")}</td>
-                    <td className="text-center font-semibold">{p.wins}</td>
-                    <td className="text-center">{p.draws}</td>
-                    <td className="text-center">{p.losses}</td>
-                    <td className="text-center text-xs font-semibold sm:text-sm">
+                  <TableRow key={p.playerId}>
+                    <TableCell className="font-medium">{p.rank}</TableCell>
+                    <TableCell>{p.name}</TableCell>
+                    <TableCell>{p.tierCode.replaceAll("_", " ")}</TableCell>
+                    <TableCell>{p.wins}</TableCell>
+                    <TableCell>{p.draws}</TableCell>
+                    <TableCell>{p.losses}</TableCell>
+                    <TableCell className="text-right">
                       {p.rankChange === null ? (
                         "기록 없음"
                       ) : p.rankChange === 0 ? (
                         "유지"
                       ) : (
-                        <span
-                          className={
-                            p.rankChange > 0 ? "text-win" : "text-loss"
-                          }
-                        >
+                        <span>
                           {p.rankChange > 0 ? "▲" : "▼"}{" "}
                           {Math.abs(p.rankChange)}
                         </span>
                       )}
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
-          </div>
-          {ranking.isPending && <p className="p-4">랭킹을 불러오는 중…</p>}
+              </TableBody>
+            </Table>
+          </CardContent>
+          {ranking.isPending && (
+            <StatusMessage state="loading">랭킹을 불러오는 중…</StatusMessage>
+          )}
           {privateBoard ? (
-            <p className="p-4">로그인하면 클럽 랭킹을 볼 수 있어요.</p>
+            <StatusMessage>로그인하면 클럽 랭킹을 볼 수 있어요.</StatusMessage>
           ) : (
             ranking.error && (
-              <p className="wrap-anywhere p-4 text-error" role="alert">
+              <StatusMessage state="error">
                 {ranking.error.message}{" "}
-                <button
-                  className={buttonStyle}
-                  onClick={() => ranking.refetch()}
-                >
-                  다시 시도
-                </button>
-              </p>
+                <Button onClick={() => ranking.refetch()}>다시 시도</Button>
+              </StatusMessage>
             )
           )}
           {ranking.data?.total === 0 && (
-            <p className="p-4">등록된 선수가 없습니다.</p>
+            <StatusMessage>등록된 선수가 없습니다.</StatusMessage>
           )}
           {pages > 1 && (
-            <nav
-              className="flex flex-wrap items-center justify-center gap-4 border-t border-line p-3 text-sm tabular-nums"
-              aria-label="랭킹 페이지"
-            >
-              <button
-                className={buttonStyle}
-                disabled={page === 1}
-                onClick={() => setPage(page - 1)}
-              >
-                이전
-              </button>
-              {page} / {pages}
-              <button
-                className={buttonStyle}
-                disabled={page === pages}
-                onClick={() => setPage(page + 1)}
-              >
-                다음
-              </button>
-            </nav>
+            <Pagination aria-label="랭킹 페이지">
+              <PaginationContent>
+                <PaginationItem>
+                  <Button
+                    disabled={page === 1}
+                    onClick={() => setPage(page - 1)}
+                  >
+                    이전
+                  </Button>
+                </PaginationItem>
+                <PaginationItem>
+                  {page} / {pages}
+                </PaginationItem>
+                <PaginationItem>
+                  <Button
+                    disabled={page === pages}
+                    onClick={() => setPage(page + 1)}
+                  >
+                    다음
+                  </Button>
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
           )}
-        </section>
-        <aside className="self-start rounded-xl border border-line bg-white p-4 sm:p-5">
-          <div className="mb-2 border-b border-line pb-3">
-            <h2 className="text-lg font-bold">승급 대기자</h2>
-          </div>
-          {user ? (
-            <Promotions accountId={user.id} admin={admin} />
-          ) : (
-            <p className="py-2.5 text-sm text-muted">
-              {session.isPending ? "확인 중…" : "로그인 후 확인할 수 있어요."}
-            </p>
-          )}
-        </aside>
+        </Card>
+        <Card role="complementary" aria-label="승급 대기자">
+          <CardHeader>
+            <CardTitle>
+              <h2>승급 대기자</h2>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {user ? (
+              <Promotions accountId={user.id} admin={admin} />
+            ) : (
+              <StatusMessage state={session.isPending ? "loading" : "empty"}>
+                {session.isPending ? "확인 중…" : "로그인 후 확인할 수 있어요."}
+              </StatusMessage>
+            )}
+          </CardContent>
+        </Card>
       </div>
       {dialog === "login" && (
         <LoginDialog

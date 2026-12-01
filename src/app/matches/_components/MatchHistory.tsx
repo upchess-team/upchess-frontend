@@ -1,12 +1,29 @@
 "use client";
 
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+} from "@/shared/ui/pagination";
+import { Empty, EmptyDescription } from "@/shared/ui/empty";
+import { StatusMessage } from "@/shared/ui/StatusMessage";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/shared/ui/table";
+import { Button, buttonVariants } from "@/shared/ui/button";
+import { CardContent } from "@/shared/ui/card";
 import Link from "next/link";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { matchesQuery } from "@/domains/club/api/queries";
 import { results } from "@/domains/club/model/match";
 import { sessionQuery, fetchProfile } from "@/domains/session/api/queries";
-import { buttonStyle } from "@/shared/ui/styles";
+
 import { LoginDialog } from "../../_components/LoginDialog";
 
 /** 세션을 확인한 회원에게만 요청한 페이지의 일반전과 승급전을 표시한다. */
@@ -20,34 +37,29 @@ export function MatchHistory({ page }: { page: number }) {
     enabled: !!user,
   });
   if (session.isPending)
-    return (
-      <p className="p-5" role="status">
-        로그인 상태 확인 중…
-      </p>
-    );
+    return <StatusMessage state="loading">로그인 상태 확인 중…</StatusMessage>;
   const error = session.error ?? (user ? matches.error : null);
   if (error) {
     return (
-      <div className="flex flex-wrap items-center gap-3 p-5" role="alert">
-        <span className="text-error">{error.message}</span>
-        <button
-          className={buttonStyle}
+      <StatusMessage state="error">
+        {error.message}
+        <Button
           onClick={() =>
             session.error ? session.refetch() : matches.refetch()
           }
         >
           다시 시도
-        </button>
-      </div>
+        </Button>
+      </StatusMessage>
     );
   }
   if (!user) {
     return (
-      <div className="flex flex-wrap items-center gap-3 p-5">
-        <p>로그인하면 경기 기록을 볼 수 있어요.</p>
-        <button className={buttonStyle} onClick={() => setLoggingIn(true)}>
-          로그인
-        </button>
+      <Empty>
+        <EmptyDescription>
+          로그인하면 경기 기록을 볼 수 있어요.
+        </EmptyDescription>
+        <Button onClick={() => setLoggingIn(true)}>로그인</Button>
         {loggingIn && (
           <LoginDialog
             close={() => setLoggingIn(false)}
@@ -56,84 +68,82 @@ export function MatchHistory({ page }: { page: number }) {
             }}
           />
         )}
-      </div>
+      </Empty>
     );
   }
   if (!matches.data)
     return (
-      <p className="p-5" role="status">
-        경기 기록을 불러오는 중…
-      </p>
+      <StatusMessage state="loading">경기 기록을 불러오는 중…</StatusMessage>
     );
   const { items, hasMore } = matches.data;
   return (
     <>
       {items.length ? (
-        <table
-          className="w-full table-fixed text-center text-sm sm:text-base"
-          aria-label="최근 경기순 대국 기록"
-        >
-          <thead className="border-b border-line bg-board text-xs sm:text-sm [&_th]:py-3">
-            <tr>
-              <th className="w-24 pl-3 text-left sm:w-1/4 sm:pl-6">
-                대국일 · 유형
-              </th>
-              <th>백 선수</th>
-              <th className="w-16 sm:w-1/6">결과</th>
-              <th>흑 선수</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line [&_td]:px-1 [&_td]:py-3">
-            {items.map((match) => (
-              <tr key={match.id}>
-                <th
-                  scope="row"
-                  className="py-3 pl-3 text-left font-normal sm:pl-6"
-                >
-                  <time
-                    dateTime={match.playedOn}
-                    className="block tabular-nums"
-                  >
-                    {match.playedOn}
-                  </time>
-                  <span className="text-xs text-muted">
+        <CardContent>
+          <Table aria-label="최근 경기순 대국 기록">
+            <TableHeader>
+              <TableRow>
+                <TableHead>대국일</TableHead>
+                <TableHead>유형</TableHead>
+                <TableHead>백 선수</TableHead>
+                <TableHead>흑 선수</TableHead>
+                <TableHead className="text-right">결과</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {items.map((match) => (
+                <TableRow key={match.id}>
+                  <TableCell className="font-medium">
+                    <time dateTime={match.playedOn}>{match.playedOn}</time>
+                  </TableCell>
+                  <TableCell>
                     {match.matchType === "promotion" ? "승급전" : "일반전"}
-                  </span>
-                </th>
-                <td className="wrap-anywhere">{match.whiteName}</td>
-                <td className="font-bold">{results[match.result]}</td>
-                <td className="wrap-anywhere">{match.blackName}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                  </TableCell>
+                  <TableCell>{match.whiteName}</TableCell>
+                  <TableCell>{match.blackName}</TableCell>
+                  <TableCell className="text-right">
+                    {results[match.result]}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
       ) : (
-        <p className="p-5">
+        <StatusMessage>
           {page === 1
             ? "기록된 경기가 없습니다."
             : "이 페이지에 경기 기록이 없습니다."}
-        </p>
+        </StatusMessage>
       )}
       {(page > 1 || hasMore) && (
-        <nav
-          aria-label="경기 기록 페이지"
-          className="flex items-center justify-center gap-4 border-t border-line p-3 text-sm"
-        >
-          {page > 1 && (
-            <Link
-              className={buttonStyle}
-              href={page === 2 ? "/matches" : `/matches?page=${page - 1}`}
-            >
-              이전
-            </Link>
-          )}
-          <span>{page}페이지</span>
-          {hasMore && (
-            <Link className={buttonStyle} href={`/matches?page=${page + 1}`}>
-              다음
-            </Link>
-          )}
-        </nav>
+        <Pagination aria-label="경기 기록 페이지">
+          <PaginationContent>
+            {page > 1 && (
+              <PaginationItem>
+                <Link
+                  className={buttonVariants({ variant: "outline" })}
+                  href={page === 2 ? "/matches" : `/matches?page=${page - 1}`}
+                >
+                  이전
+                </Link>
+              </PaginationItem>
+            )}
+            <PaginationItem>
+              <span>{page}페이지</span>
+            </PaginationItem>
+            {hasMore && (
+              <PaginationItem>
+                <Link
+                  className={buttonVariants({ variant: "outline" })}
+                  href={`/matches?page=${page + 1}`}
+                >
+                  다음
+                </Link>
+              </PaginationItem>
+            )}
+          </PaginationContent>
+        </Pagination>
       )}
     </>
   );
