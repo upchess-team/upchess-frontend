@@ -7,23 +7,27 @@ import {
   FieldDescription,
 } from "@/shared/ui/field";
 import { Alert, AlertDescription } from "@/shared/ui/alert";
-import { Button } from "@/shared/ui/button";
+import { Button, buttonVariants } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 
 import { useState, type FormEvent } from "react";
 import { register, login } from "@/domains/session/api/mutations";
-import { ClubDialog } from "@/shared/ui/ClubDialog";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
+import { fetchProfile, sessionQuery } from "@/domains/session/api/queries";
 
 /** 자격 증명을 제출한 뒤 프로필 조회로 권한을 확인한다. */
-export function LoginDialog({
-  close,
-  onLogin,
+export function AuthForm({
+  mode,
+  registered = false,
 }: {
-  close: () => void;
-  onLogin: () => Promise<void>;
+  mode: "login" | "register";
+  registered?: boolean;
 }) {
-  const [registering, setRegistering] = useState(false);
-  const [notice, setNotice] = useState("");
+  const registering = mode === "register";
+  const router = useRouter();
+  const cache = useQueryClient();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -36,29 +40,27 @@ export function LoginDialog({
       const password = String(form.get("password"));
       if (registering) {
         await register(email, password);
-        setRegistering(false);
-        setNotice("가입했습니다. 이메일과 비밀번호로 로그인하세요.");
+        router.replace("/login?registered=1");
         return;
       }
       await login(email, password);
-      await onLogin();
-      close();
+      cache.setQueryData(sessionQuery.queryKey, await fetchProfile());
+      router.replace("/");
     } catch (error) {
       setError(
-        error instanceof Error ? error.message : "로그인에 실패했습니다.",
+        error instanceof Error ? error.message : "요청을 완료하지 못했습니다.",
       );
-    } finally {
       setPending(false);
     }
   }
   return (
-    <ClubDialog
-      title={registering ? "회원가입" : "로그인"}
-      close={() => {
-        if (!pending) close();
-      }}
-    >
-      {notice && <p role="status">{notice}</p>}
+    <section className="mx-auto grid w-full max-w-sm gap-6 py-8 sm:py-16">
+      <h1 className="text-2xl font-semibold">
+        {registering ? "회원가입" : "로그인"}
+      </h1>
+      {registered && (
+        <p role="status">가입했습니다. 이메일과 비밀번호로 로그인하세요.</p>
+      )}
       <form onSubmit={submit}>
         <FieldGroup>
           <Field>
@@ -69,7 +71,6 @@ export function LoginDialog({
               type="email"
               autoComplete="username"
               required
-              autoFocus
             />
           </Field>
           <Field>
@@ -79,7 +80,6 @@ export function LoginDialog({
               aria-describedby={registering ? "password-hint" : undefined}
               name="password"
               type="password"
-              key={String(registering)}
               autoComplete={registering ? "new-password" : "current-password"}
               required
             />
@@ -95,22 +95,25 @@ export function LoginDialog({
             </Alert>
           )}
           <Button type="submit" disabled={pending}>
-            {pending ? "처리 중…" : registering ? "가입하기" : "로그인"}
+            {pending ? "처리 중…" : registering ? "가입하기" : "Log in"}
           </Button>
         </FieldGroup>
       </form>
-      <Button
-        type="button"
-        variant="outline"
-        disabled={pending}
-        onClick={() => {
-          setRegistering(!registering);
-          setError("");
-          setNotice("");
-        }}
-      >
-        {registering ? "로그인으로 돌아가기" : "회원가입"}
-      </Button>
-    </ClubDialog>
+      {registering ? (
+        <Link className={buttonVariants({ variant: "outline" })} href="/login">
+          Log in
+        </Link>
+      ) : (
+        <p className="flex flex-wrap items-center justify-center gap-x-1 text-sm text-muted-foreground">
+          아직 계정이 없으신가요?
+          <Link
+            className={buttonVariants({ variant: "link", className: "px-1" })}
+            href="/register"
+          >
+            회원가입
+          </Link>
+        </p>
+      )}
+    </section>
   );
 }

@@ -18,19 +18,14 @@ import {
 import { Button, buttonVariants } from "@/shared/ui/button";
 import { CardContent } from "@/shared/ui/card";
 import Link from "next/link";
-import { useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { matchesQuery } from "@/domains/club/api/queries";
 import { results } from "@/domains/club/model/match";
-import { sessionQuery, fetchProfile } from "@/domains/session/api/queries";
-
-import { LoginDialog } from "../../_components/LoginDialog";
+import { sessionQuery } from "@/domains/session/api/queries";
 
 /** 세션을 확인한 회원에게만 요청한 페이지의 일반전과 승급전을 표시한다. */
 export function MatchHistory({ page }: { page: number }) {
   const session = useQuery(sessionQuery);
-  const cache = useQueryClient();
-  const [loggingIn, setLoggingIn] = useState(false);
   const user = session.data;
   const matches = useQuery({
     ...matchesQuery(user?.id ?? "", page),
@@ -59,15 +54,9 @@ export function MatchHistory({ page }: { page: number }) {
         <EmptyDescription>
           로그인하면 경기 기록을 볼 수 있어요.
         </EmptyDescription>
-        <Button onClick={() => setLoggingIn(true)}>로그인</Button>
-        {loggingIn && (
-          <LoginDialog
-            close={() => setLoggingIn(false)}
-            onLogin={async () => {
-              cache.setQueryData(sessionQuery.queryKey, await fetchProfile());
-            }}
-          />
-        )}
+        <Link className={buttonVariants()} href="/login">
+          Log in
+        </Link>
       </Empty>
     );
   }

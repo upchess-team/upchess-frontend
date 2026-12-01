@@ -1,6 +1,6 @@
 /** 색상과 글꼴의 원본값을 모아 여러 용도에서 같은 값을 참조할 수 있게 한다. */
 :root {
-  --palette-brand-ink: #151515;
+  --palette-brand-ink: #45433f;
   --palette-brand-paper: #fcfbfb;
   --palette-hero-paper: #cccac4;
   --palette-hero-light: #e6e3dc;

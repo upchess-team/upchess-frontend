@@ -16,25 +16,24 @@ import {
   TableHeader,
   TableRow,
 } from "@/shared/ui/table";
-import { Button } from "@/shared/ui/button";
+import { Button, buttonVariants } from "@/shared/ui/button";
 import { Item, ItemContent, ItemTitle, ItemActions } from "@/shared/ui/item";
 import { SettingsIcon } from "lucide-react";
 
 import { useEffect, useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { ApiError } from "@/shared/api/client";
 import { logout } from "@/domains/session/api/mutations";
-import { sessionQuery, fetchProfile } from "@/domains/session/api/queries";
+import { sessionQuery } from "@/domains/session/api/queries";
 import { rankingsQuery } from "@/domains/club/api/queries";
-import { LoginDialog } from "../../_components/LoginDialog";
+import Link from "next/link";
 import { Settings } from "./Settings";
 import { Promotions } from "./Promotions";
 
 /** 공개 랭킹과 회원용 승급 현황을 화면 너비에 맞춰 배치한다. */
 export function ClubBoard() {
-  const cache = useQueryClient();
   const [page, setPage] = useState(1);
-  const [dialog, setDialog] = useState<"login" | "settings" | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [logoutError, setLogoutError] = useState("");
   const [leaving, setLeaving] = useState(false);
   const session = useQuery(sessionQuery);
@@ -49,17 +48,17 @@ export function ClubBoard() {
 
   useEffect(() => {
     if (!ranking.data) return;
-    if (pages <= 1 || dialog) return;
+    if (pages <= 1 || settingsOpen) return;
     const timer = window.setTimeout(
       () => setPage((page % pages) + 1),
       page === 1 ? 20000 : 10000,
     );
     return () => window.clearTimeout(timer);
-  }, [page, pages, ranking.data, dialog]);
+  }, [page, pages, ranking.data, settingsOpen]);
 
   useEffect(() => {
     function clearSession() {
-      setDialog(null);
+      setSettingsOpen(false);
       setPage(1);
     }
     window.addEventListener("club-session-ended", clearSession);
@@ -98,7 +97,7 @@ export function ClubBoard() {
               size="icon"
               aria-label="랭킹 설정"
               variant="secondary"
-              onClick={() => setDialog("settings")}
+              onClick={() => setSettingsOpen(true)}
             >
               <SettingsIcon />
             </Button>
@@ -113,13 +112,12 @@ export function ClubBoard() {
               </Button>
             </>
           ) : (
-            <Button
-              variant="secondary"
-              onClick={() => setDialog("login")}
-              disabled={session.isPending}
+            <Link
+              className={buttonVariants({ variant: "secondary" })}
+              href="/login"
             >
-              로그인
-            </Button>
+              Log in
+            </Link>
           )}
         </ItemActions>
       </Item>
@@ -239,17 +237,8 @@ export function ClubBoard() {
           </CardContent>
         </Card>
       </div>
-      {dialog === "login" && (
-        <LoginDialog
-          close={() => setDialog(null)}
-          onLogin={async () => {
-            cache.setQueryData(sessionQuery.queryKey, await fetchProfile());
-            setPage(1);
-          }}
-        />
-      )}
-      {dialog === "settings" && admin && (
-        <Settings accountId={user.id} close={() => setDialog(null)} />
+      {settingsOpen && admin && (
+        <Settings accountId={user.id} close={() => setSettingsOpen(false)} />
       )}
     </div>
   );

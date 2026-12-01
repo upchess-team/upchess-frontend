@@ -13,12 +13,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     <div
       className={
         isHome
-          ? "bg-(color:--palette-hero-paper) bg-[radial-gradient(ellipse_52%_46svh_at_69%_47svh,var(--palette-hero-light),transparent)]"
-          : undefined
+          ? "flex min-h-dvh flex-col bg-(color:--palette-hero-paper) bg-[radial-gradient(ellipse_52%_46svh_at_69%_47svh,var(--palette-hero-light),transparent)]"
+          : "flex min-h-dvh flex-col"
       }
     >
-      <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-4 sm:px-8">
-        <SiteHeader />
+      <SiteHeader />
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 sm:px-8">
         <main className={isHome ? "min-w-0 flex-1" : "min-w-0 flex-1 py-4"}>
           {children}
         </main>

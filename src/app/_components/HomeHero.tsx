@@ -77,7 +77,7 @@ export function HomeHero() {
     <div
       ref={container}
       aria-hidden="true"
-      className="relative h-[calc(100svh-5rem)] min-h-96 max-h-[64rem] overflow-hidden"
+      className="relative -mt-20 h-svh sm:-mt-26 min-h-96 max-h-[64rem] overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-y-0 right-0 w-[88%] select-none sm:w-3/4 lg:-right-[3%] lg:w-[62%]">
         <div
