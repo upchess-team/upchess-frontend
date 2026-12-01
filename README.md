@@ -6,7 +6,7 @@ Next.js App Router, TypeScript, Tailwind CSS를 사용합니다. 서버 데이�
 
 ## 로컬 실행
 
-Node.js 22.12 이상과 pnpm 10.33.0 환경에서 다음 명령을 실행합니다.
+Node.js 22.13 이상인 22.x 또는 24 이상과 pnpm 10.33.0 환경에서 다음 명령을 실행합니다.
 
 ```sh
 pnpm install
@@ -23,9 +23,13 @@ pnpm dev
 ## 검증
 
 ```sh
-pnpm typecheck
+pnpm run ci
 pnpm build
 ```
+
+`pnpm run ci`는 `typecheck`, `lint`, `format-check` 순서로 실행합니다. 각 명령은 `pnpm run <명령>`으로 따로 실행할 수 있습니다. ESLint 경고도 CI 실패로 처리합니다.
+
+포맷 수정은 `pnpm run format`으로 실행합니다. Prettier 기본값을 사용하며 생성된 API 타입, Next.js 생성 파일, 빌드 산출물과 잠금 파일은 검사에서 제외합니다.
 
 ## 작업 단위 실행기
 

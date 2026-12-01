@@ -15,17 +15,20 @@ type PawnSceneProps = {
 function Pawn({ active, onReady, onFailure }: PawnSceneProps) {
   const { scene: model } = useLoader(GLTFLoader, "/hero/pawn.glb");
   const turntable = useRef<Group>(null);
-  const { gl, scene, camera, size, invalidate } = useThree();
+  const { gl, scene, camera, size, invalidate, get } = useThree();
 
   useLayoutEffect(() => {
+    // Three.js 객체의 명령형 갱신에는 R3F 저장소의 현재 객체를 사용한다.
+    const { camera } = get();
     if (!(camera instanceof OrthographicCamera)) return;
     // 회전 전체를 감싸는 지름에 여백을 더해 세로와 가로 화면 모두 잘림을 방지한다.
     camera.zoom = Math.min(size.width, size.height) / 4.1;
     camera.updateProjectionMatrix();
     invalidate();
-  }, [camera, size.width, size.height, invalidate]);
+  }, [camera, size.width, size.height, invalidate, get]);
 
   useEffect(() => {
+    const { scene } = get();
     const room = new RoomEnvironment();
     const generator = new PMREMGenerator(gl);
     const environment = generator.fromScene(room, 0.04);
@@ -45,17 +48,20 @@ function Pawn({ active, onReady, onFailure }: PawnSceneProps) {
       generator.dispose();
       room.dispose();
     };
-  }, [gl, scene, onReady, onFailure, invalidate]);
+  }, [gl, scene, onReady, onFailure, invalidate, get]);
 
   useFrame((_, delta) => {
     if (!active || !turntable.current) return;
     // 다시 표시할 때 긴 경과 시간을 제한해 멈춘 각도부터 자연스럽게 재개한다.
-    turntable.current.rotation.y = (turntable.current.rotation.y + Math.min(delta, 0.05) * Math.PI * 2 / 14) % (Math.PI * 2);
+    turntable.current.rotation.y =
+      (turntable.current.rotation.y +
+        (Math.min(delta, 0.05) * Math.PI * 2) / 14) %
+      (Math.PI * 2);
   });
 
   return (
     <group ref={turntable}>
-      <group rotation={[0, 0, 8 * Math.PI / 180]}>
+      <group rotation={[0, 0, (8 * Math.PI) / 180]}>
         <primitive object={model} position={[0, -1.6325, 0]} />
       </group>
     </group>

@@ -2,7 +2,14 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Component,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 
 const PawnScene = dynamic(() => import("./PawnScene"), { ssr: false });
 
@@ -35,7 +42,10 @@ export function HomeHero() {
   const [ready, setReady] = useState(false);
   const [started, setStarted] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
-  const onFailure = useCallback(() => { setFailed(true); setReady(false); }, []);
+  const onFailure = useCallback(() => {
+    setFailed(true);
+    setReady(false);
+  }, []);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -43,12 +53,15 @@ export function HomeHero() {
       setMotionAllowed(!preference.matches);
       if (preference.matches) setReady(false);
     };
-    const updateVisibility = () => setPageVisible(document.visibilityState === "visible");
+    const updateVisibility = () =>
+      setPageVisible(document.visibilityState === "visible");
     updateMotion();
     updateVisibility();
     preference.addEventListener("change", updateMotion);
     document.addEventListener("visibilitychange", updateVisibility);
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    const observer = new IntersectionObserver(([entry]) =>
+      setVisible(entry.isIntersecting),
+    );
     if (container.current) observer.observe(container.current);
     return () => {
       preference.removeEventListener("change", updateMotion);
@@ -58,14 +71,18 @@ export function HomeHero() {
   }, []);
 
   const active = motionAllowed && visible && pageVisible;
-  useEffect(() => {
-    if (active) setStarted(true);
-  }, [active]);
+  if (active && !started) setStarted(true);
 
   return (
-    <div ref={container} aria-hidden="true" className="relative h-[calc(100svh-5rem)] min-h-96 max-h-[64rem] overflow-hidden">
+    <div
+      ref={container}
+      aria-hidden="true"
+      className="relative h-[calc(100svh-5rem)] min-h-96 max-h-[64rem] overflow-hidden"
+    >
       <div className="pointer-events-none absolute inset-y-0 right-0 w-[88%] select-none sm:w-3/4 lg:-right-[3%] lg:w-[62%]">
-        <div className={`absolute inset-0 flex items-center justify-center ${ready && motionAllowed && !failed ? "invisible" : "visible"}`}>
+        <div
+          className={`absolute inset-0 flex items-center justify-center ${ready && motionAllowed && !failed ? "invisible" : "visible"}`}
+        >
           <Image
             src="/hero/pawn.webp"
             alt=""
@@ -78,7 +95,11 @@ export function HomeHero() {
         </div>
         {started && motionAllowed && !failed && (
           <SceneBoundary onFailure={onFailure}>
-            <PawnScene active={active} onReady={onReady} onFailure={onFailure} />
+            <PawnScene
+              active={active}
+              onReady={onReady}
+              onFailure={onFailure}
+            />
           </SceneBoundary>
         )}
       </div>

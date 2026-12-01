@@ -45,12 +45,10 @@ export function ClubBoard() {
     enabled: !session.isPending,
   });
   const pages = Math.max(1, Math.ceil((ranking.data?.total ?? 0) / 10));
+  if (ranking.data && page > pages) setPage(pages);
+
   useEffect(() => {
     if (!ranking.data) return;
-    if (page > pages) {
-      setPage(pages);
-      return;
-    }
     if (pages <= 1 || dialog) return;
     const timer = window.setTimeout(
       () => setPage((page % pages) + 1),

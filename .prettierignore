@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+next-env.d.ts
+src/shared/api/schema.d.ts
+pnpm-lock.yaml
+*.tsbuildinfo

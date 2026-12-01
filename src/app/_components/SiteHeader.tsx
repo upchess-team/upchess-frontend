@@ -10,9 +10,21 @@ export function SiteHeader() {
 
   return (
     <header className="flex h-20 shrink-0 items-center justify-between gap-4">
-      <Link className="flex shrink-0 items-center gap-2 sm:gap-3" href="/" aria-label="UPCHESS 홈">
-        <Image className="size-9 mix-blend-multiply sm:size-11" src="/icon.svg" width={44} height={44} alt="" />
-        <span className="text-base font-semibold tracking-widest sm:text-xl">UPCHESS</span>
+      <Link
+        className="flex shrink-0 items-center gap-2 sm:gap-3"
+        href="/"
+        aria-label="UPCHESS 홈"
+      >
+        <Image
+          className="size-9 mix-blend-multiply sm:size-11"
+          src="/icon.svg"
+          width={44}
+          height={44}
+          alt=""
+        />
+        <span className="text-base font-semibold tracking-widest sm:text-xl">
+          UPCHESS
+        </span>
       </Link>
       <nav className="flex items-center gap-4 sm:gap-8" aria-label="주 메뉴">
         {[

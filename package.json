@@ -9,7 +9,11 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "api:generate": "node --env-file-if-exists=.env.local scripts/generate-api.mjs"
+    "api:generate": "node --env-file-if-exists=.env.local scripts/generate-api.mjs",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format-check": "prettier --check .",
+    "ci": "pnpm run typecheck && pnpm run lint && pnpm run format-check"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -34,9 +38,16 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
+    "eslint": "10.16.0",
+    "eslint-config-next": "16.4.6",
+    "eslint-config-prettier": "10.1.9",
     "openapi-typescript": "^7.13.0",
     "postcss": "^8.5.33",
+    "prettier": "3.10.1",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
   }
 }

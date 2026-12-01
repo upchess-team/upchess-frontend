@@ -11,9 +11,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
   return (
     <div
-      className={isHome
-        ? "bg-(color:--palette-hero-paper) bg-[radial-gradient(ellipse_52%_46svh_at_69%_47svh,var(--palette-hero-light),transparent)]"
-        : undefined}
+      className={
+        isHome
+          ? "bg-(color:--palette-hero-paper) bg-[radial-gradient(ellipse_52%_46svh_at_69%_47svh,var(--palette-hero-light),transparent)]"
+          : undefined
+      }
     >
       <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-4 sm:px-8">
         <SiteHeader />
