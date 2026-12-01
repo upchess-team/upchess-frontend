@@ -3,6 +3,7 @@
 - [공식 로고](logo.md)
 - [브랜드 색상](color.md)
 - [기본 글꼴](typography.md)
+- [홈 히어로](hero.md)
 
 ## UI 기반
 
