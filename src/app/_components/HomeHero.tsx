@@ -1,5 +1,7 @@
 "use client";
 
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -37,6 +39,7 @@ class SceneBoundary extends Component<
 /** 클럽 소개와 모임 안내를 표시하고, 가능한 환경에서만 장식용 폰을 회전시킨다. */
 export function HomeHero() {
   const container = useRef<HTMLDivElement>(null);
+  const copy = useRef<HTMLDivElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(false);
@@ -72,6 +75,30 @@ export function HomeHero() {
     };
   }, []);
 
+  useEffect(() => {
+    const hero = container.current;
+    const text = copy.current;
+    if (!hero || !text) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.to(text.children, {
+        y: -32,
+        stagger: 0.08,
+        duration: 0.65,
+        ease: "none",
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.35,
+        },
+      });
+    });
+    return () => media.revert();
+  }, []);
+
   const active = motionAllowed && visible && pageVisible;
   if (active && !started) setStarted(true);
 
@@ -80,7 +107,7 @@ export function HomeHero() {
       ref={container}
       className="relative -mt-20 flex min-h-[44rem] flex-col overflow-hidden pt-28 sm:-mt-26 sm:pt-36 lg:h-svh lg:min-h-[36rem] lg:max-h-[64rem] lg:justify-center lg:pt-0"
     >
-      <div className="relative z-10 lg:w-1/2">
+      <div ref={copy} className="relative z-10 lg:w-1/2">
         <h1 className="text-5xl font-semibold tracking-tight sm:text-7xl lg:text-8xl">
           UPCHESS
         </h1>
