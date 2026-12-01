@@ -10,8 +10,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   const isHome = usePathname() === "/";
 
   return (
-    <div className={isHome ? "bg-hero bg-hero-lighting" : undefined}>
-      <div className="mx-auto flex min-h-dvh w-full max-w-site flex-col px-4 sm:px-8">
+    <div
+      className={isHome
+        ? "bg-(color:--palette-hero-paper) bg-[radial-gradient(ellipse_52%_46svh_at_69%_47svh,var(--palette-hero-light),transparent)]"
+        : undefined}
+    >
+      <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-4 sm:px-8">
         <SiteHeader />
         <main className={isHome ? "min-w-0 flex-1" : "min-w-0 flex-1 py-4"}>
           {children}
