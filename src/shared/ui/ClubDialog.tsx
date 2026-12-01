@@ -18,6 +18,7 @@ export function ClubDialog({
   return (
     <Dialog
       open
+      disablePointerDismissal
       onOpenChange={(open) => {
         if (!open) close();
       }}
