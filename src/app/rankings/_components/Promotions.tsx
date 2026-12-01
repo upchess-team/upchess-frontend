@@ -6,7 +6,6 @@ import {
   ItemContent,
   ItemGroup,
   ItemTitle,
-  ItemDescription,
 } from "@/shared/ui/item";
 import { Field, FieldLabel, FieldGroup } from "@/shared/ui/field";
 import { StatusMessage } from "@/shared/ui/StatusMessage";
@@ -88,9 +87,13 @@ export function Promotions({
         <Item key={code}>
           <ItemContent>
             <ItemTitle>{code.replaceAll("_", " ")}</ItemTitle>
-            <ItemDescription>
-              {members.map((p) => p.name).join(" · ")}
-            </ItemDescription>
+            <ul aria-label={`${code.replaceAll("_", " ")} 승급 후보`}>
+              {members.map((player) => (
+                <li key={player.id} className="wrap-anywhere">
+                  {player.name}
+                </li>
+              ))}
+            </ul>
           </ItemContent>
           {admin && members.length >= 3 && (
             <ItemActions>
