@@ -1,8 +1,20 @@
 "use client";
 
+import {
+  Field,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+  FieldGroup,
+} from "@/shared/ui/field";
+import { StatusMessage } from "@/shared/ui/StatusMessage";
+import { Input } from "@/shared/ui/input";
+import { Button } from "@/shared/ui/button";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { buttonStyle, fieldStyle } from "@/shared/ui/styles";
+import { ConfirmAction } from "@/shared/ui/ConfirmAction";
+import { SelectField } from "@/shared/ui/SelectField";
+
 import { useClubAction } from "./useClubAction";
 import { playersQuery, tiersQuery } from "@/domains/club/api/queries";
 import {
@@ -21,13 +33,9 @@ export function PlayerSettings({ accountId }: { accountId: string }) {
   const weight = tiers.data?.find((t) => t.code === player?.tierCode)?.weight;
   const action = useClubAction();
   return (
-    <fieldset
-      className="mb-3.5 grid min-w-0 content-start gap-2.5 border border-line p-3.5"
-      disabled={action.isPending}
-    >
-      <legend className="font-bold">선수 / 랭크</legend>
+    <FieldSet disabled={action.isPending}>
+      <FieldLegend>선수 / 랭크</FieldLegend>
       <form
-        className="mb-3.5 grid gap-2.5 [&>button]:font-bold"
         onSubmit={(e) => {
           e.preventDefault();
           const form = e.currentTarget;
@@ -39,39 +47,35 @@ export function PlayerSettings({ accountId }: { accountId: string }) {
           });
         }}
       >
-        <label className="grid gap-1 text-sm">
-          새 선수 이름
-          <input className={fieldStyle} name="name" required />
-        </label>
-        <button className={buttonStyle}>선수 추가</button>
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="PlayerSettings-새-선수-이름">
+              새 선수 이름
+            </FieldLabel>
+            <Input id="PlayerSettings-새-선수-이름" name="name" required />
+          </Field>
+          <Button type="submit">선수 추가</Button>
+        </FieldGroup>
       </form>
       {players.error && (
-        <p className="my-3 wrap-anywhere text-error" role="alert">
-          {players.error.message}
-        </p>
+        <StatusMessage state="error">{players.error.message}</StatusMessage>
       )}
-      <label className="grid gap-1 text-sm">
-        관리할 선수
-        <select
-          className={fieldStyle}
-          value={id}
-          onChange={(e) => {
-            setId(e.target.value);
-            action.reset();
-          }}
-        >
-          <option value="">선수 선택</option>
-          {players.data?.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.name} · {p.tierCode.replaceAll("_", " ")}
-            </option>
-          ))}
-        </select>
-      </label>
+      <SelectField
+        label="관리할 선수"
+        placeholder="선수 선택"
+        value={id || null}
+        onValueChange={(value) => {
+          setId(value ?? "");
+          action.reset();
+        }}
+        options={(players.data ?? []).map((p) => ({
+          value: p.id,
+          label: p.name + " · " + p.tierCode.replaceAll("_", " "),
+        }))}
+      />
       {player && (
-        <div key={player.id}>
+        <FieldGroup key={player.id}>
           <form
-            className="mb-3.5 grid gap-2.5 [&>button]:font-bold"
             onSubmit={(e) => {
               e.preventDefault();
               const name = String(
@@ -80,24 +84,25 @@ export function PlayerSettings({ accountId }: { accountId: string }) {
               action.mutate(() => renamePlayer(id, name));
             }}
           >
-            <label className="grid gap-1 text-sm">
-              선수 이름
-              <input
-                className={fieldStyle}
-                name="name"
-                required
-                defaultValue={player.name}
-              />
-            </label>
-            <button className={buttonStyle}>이름 저장</button>
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="PlayerSettings-선수-이름">
+                  선수 이름
+                </FieldLabel>
+                <Input
+                  id="PlayerSettings-선수-이름"
+                  name="name"
+                  required
+                  defaultValue={player.name}
+                />
+              </Field>
+              <Button type="submit">이름 저장</Button>
+            </FieldGroup>
           </form>
           {tiers.error && (
-            <p className="my-3 wrap-anywhere text-error" role="alert">
-              {tiers.error.message}
-            </p>
+            <StatusMessage state="error">{tiers.error.message}</StatusMessage>
           )}
           <form
-            className="mb-3.5 grid gap-2.5 [&>button]:font-bold"
             key={player.tierCode}
             onSubmit={(e) => {
               e.preventDefault();
@@ -110,54 +115,47 @@ export function PlayerSettings({ accountId }: { accountId: string }) {
               );
             }}
           >
-            <label className="grid gap-1 text-sm">
-              목표 티어
-              <select
-                className={fieldStyle}
-                required
+            <FieldGroup>
+              <SelectField
                 name="tier"
-                defaultValue=""
-              >
-                <option disabled value="">
-                  티어 선택
-                </option>
-                {tiers.data
-                  ?.filter(
+                label="목표 티어"
+                placeholder="티어 선택"
+                required
+                options={(tiers.data ?? [])
+                  .filter(
                     (t) =>
                       weight !== undefined && Math.abs(t.weight - weight) === 1,
                   )
-                  .map((t) => (
-                    <option key={t.code} value={t.code}>
-                      {t.code.replaceAll("_", " ")}
-                    </option>
-                  ))}
-              </select>
-            </label>
-            <label className="grid gap-1 text-sm">
-              변경 사유
-              <input className={fieldStyle} required name="reason" />
-            </label>
-            <button className={buttonStyle}>티어 변경</button>
+                  .map((t) => ({
+                    value: t.code,
+                    label: t.code.replaceAll("_", " "),
+                  }))}
+              />
+              <Field>
+                <FieldLabel htmlFor="PlayerSettings-변경-사유">
+                  변경 사유
+                </FieldLabel>
+                <Input id="PlayerSettings-변경-사유" required name="reason" />
+              </Field>
+              <Button type="submit">티어 변경</Button>
+            </FieldGroup>
           </form>
-          <button
-            className={buttonStyle}
-            onClick={() => {
-              if (window.confirm(`${player.name} 선수를 랭킹에서 숨길까요?`))
-                action.mutate(() => hidePlayer(id), {
-                  onSuccess: () => setId(""),
-                });
-            }}
-          >
-            선수 숨기기
-          </button>
-        </div>
+          <ConfirmAction
+            label="선수 숨기기"
+            question={`${player.name} 선수를 랭킹에서 숨길까요?`}
+            disabled={action.isPending}
+            onConfirm={() =>
+              action.mutate(() => hidePlayer(id), {
+                onSuccess: () => setId(""),
+              })
+            }
+          />
+        </FieldGroup>
       )}
       {action.error && (
-        <p className="my-3 wrap-anywhere text-error" role="alert">
-          {action.error.message}
-        </p>
+        <StatusMessage state="error">{action.error.message}</StatusMessage>
       )}
       {action.isSuccess && <p role="status">반영했습니다.</p>}
-    </fieldset>
+    </FieldSet>
   );
 }

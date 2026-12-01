@@ -1,8 +1,10 @@
 "use client";
 
+import { StatusMessage } from "@/shared/ui/StatusMessage";
 import { useState } from "react";
-import { buttonStyle } from "@/shared/ui/styles";
-import { Dialog } from "@/shared/ui/Dialog";
+
+import { ConfirmAction } from "@/shared/ui/ConfirmAction";
+import { ClubDialog } from "@/shared/ui/ClubDialog";
 import { useClubAction } from "./useClubAction";
 import { confirmRankings } from "@/domains/club/api/mutations";
 import { PlayerSettings } from "./PlayerSettings";
@@ -19,32 +21,28 @@ export function Settings({
   const action = useClubAction();
   const [date, setDate] = useState("");
   return (
-    <Dialog title="랭킹 설정" close={close}>
-      <div className="grid grid-cols-[1fr_1.3fr] gap-3.5 max-[901px]:grid-cols-1">
+    <ClubDialog wide title="랭킹 설정" close={close}>
+      <div className="grid items-start gap-6 md:grid-cols-2">
         <PlayerSettings accountId={accountId} />
         <MatchSettings accountId={accountId} />
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <button
-          className={buttonStyle}
+        <ConfirmAction
+          label="순위 갱신"
+          question={"현재 순위를 오늘의 순위로 확정할까요?"}
           disabled={action.isPending}
-          onClick={() => {
-            if (window.confirm("현재 순위를 오늘의 순위로 확정할까요?"))
-              action.mutate(async () => {
-                const entry = await confirmRankings();
-                setDate(entry.snapshotDate);
-              });
-          }}
-        >
-          순위 갱신
-        </button>
+          onConfirm={() =>
+            action.mutate(async () => {
+              const entry = await confirmRankings();
+              setDate(entry.snapshotDate);
+            })
+          }
+        />
         {date && <span role="status">{date} 순위를 확정했습니다.</span>}
       </div>
       {action.error && (
-        <p className="my-3 wrap-anywhere text-error" role="alert">
-          {action.error.message}
-        </p>
+        <StatusMessage state="error">{action.error.message}</StatusMessage>
       )}
-    </Dialog>
+    </ClubDialog>
   );
 }

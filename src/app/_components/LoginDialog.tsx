@@ -1,10 +1,18 @@
 "use client";
 
-import { buttonStyle, fieldStyle } from "@/shared/ui/styles";
+import {
+  Field,
+  FieldLabel,
+  FieldGroup,
+  FieldDescription,
+} from "@/shared/ui/field";
+import { Alert, AlertDescription } from "@/shared/ui/alert";
+import { Button } from "@/shared/ui/button";
+import { Input } from "@/shared/ui/input";
 
 import { useState, type FormEvent } from "react";
 import { register, login } from "@/domains/session/api/mutations";
-import { Dialog } from "@/shared/ui/Dialog";
+import { ClubDialog } from "@/shared/ui/ClubDialog";
 
 /** 자격 증명을 제출한 뒤 프로필 조회로 권한을 확인한다. */
 export function LoginDialog({
@@ -44,53 +52,56 @@ export function LoginDialog({
     }
   }
   return (
-    <Dialog
+    <ClubDialog
       title={registering ? "회원가입" : "로그인"}
       close={() => {
         if (!pending) close();
       }}
     >
       {notice && <p role="status">{notice}</p>}
-      <form
-        className="mb-3.5 grid gap-2.5 [&>button]:font-bold"
-        onSubmit={submit}
-      >
-        <label className="grid gap-1 text-sm">
-          이메일
-          <input
-            className={fieldStyle}
-            name="email"
-            type="email"
-            autoComplete="username"
-            required
-            autoFocus
-          />
-        </label>
-        <label className="grid gap-1 text-sm">
-          비밀번호
-          <input
-            className={fieldStyle}
-            name="password"
-            type="password"
-            key={String(registering)}
-            autoComplete={registering ? "new-password" : "current-password"}
-            required
-          />
-        </label>
-        {registering && (
-          <small>특수문자를 1개 이상 포함해 공백 없이 8~30자로 입력하세요.</small>
-        )}
-        {error && (
-          <p className="my-3 wrap-anywhere text-error" role="alert">
-            {error}
-          </p>
-        )}
-        <button className={buttonStyle} disabled={pending}>
-          {pending ? "처리 중…" : registering ? "가입하기" : "로그인"}
-        </button>
+      <form onSubmit={submit}>
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="login-email">이메일</FieldLabel>
+            <Input
+              id="login-email"
+              name="email"
+              type="email"
+              autoComplete="username"
+              required
+              autoFocus
+            />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="login-password">비밀번호</FieldLabel>
+            <Input
+              id="login-password"
+              aria-describedby={registering ? "password-hint" : undefined}
+              name="password"
+              type="password"
+              key={String(registering)}
+              autoComplete={registering ? "new-password" : "current-password"}
+              required
+            />
+            {registering && (
+              <FieldDescription id="password-hint">
+                특수문자를 1개 이상 포함해 공백 없이 8~30자로 입력하세요.
+              </FieldDescription>
+            )}
+          </Field>
+          {error && (
+            <Alert variant="destructive">
+              <AlertDescription>{error}</AlertDescription>
+            </Alert>
+          )}
+          <Button type="submit" disabled={pending}>
+            {pending ? "처리 중…" : registering ? "가입하기" : "로그인"}
+          </Button>
+        </FieldGroup>
       </form>
-      <button
-        className={buttonStyle}
+      <Button
+        type="button"
+        variant="outline"
         disabled={pending}
         onClick={() => {
           setRegistering(!registering);
@@ -99,7 +110,7 @@ export function LoginDialog({
         }}
       >
         {registering ? "로그인으로 돌아가기" : "회원가입"}
-      </button>
-    </Dialog>
+      </Button>
+    </ClubDialog>
   );
 }

@@ -1,27 +1,69 @@
 @import "tailwindcss";
 @import "../shared/styles/token.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@custom-variant dark (&:is(.dark *));
 
 /** 화면에서는 용도에 맞는 Tailwind 클래스로 원본값을 사용한다. */
 @theme inline {
-  /** 공식 로고에서 가져온 차콜색으로 랭킹 헤더와 상위 순위를 강조한다. */
-  --color-brand-surface: var(--palette-charcoal);
-  /** 차콜색 배경 위의 글자에는 로고의 아이보리색을 짝지어 쓴다. */
-  --color-on-brand: var(--palette-ivory);
-  /** 페이지 바탕과 표 머리글을 흰색 콘텐츠 영역과 구분한다. */
-  --color-board: var(--palette-off-white);
-  /** 패널 테두리와 표의 행 구분선에 같은 색을 사용한다. */
-  --color-line: var(--palette-warm-gray-200);
-  /** 선수 이름과 본문처럼 먼저 읽어야 할 정보에 쓴다. */
-  --color-ink: var(--palette-warm-gray-900);
-  /** 티어와 안내 문구 등 보조 정보의 강조를 낮춘다. */
-  --color-muted: var(--palette-warm-gray-500);
-  /** 승리와 순위 상승을 표시한다. */
-  --color-win: var(--palette-olive);
-  /** 패배와 순위 하락을 표시한다. */
-  --color-loss: var(--palette-coral);
-  /** 로그인이나 데이터 요청에 실패했을 때 오류 메시지에 쓴다. */
-  --color-error: var(--palette-brick);
+  --color-muted: var(--muted);
+  --font-heading: var(--typeface-pretendard);
+  --font-sans: var(--typeface-pretendard);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+:root {
+  --background: var(--palette-off-white);
+  --foreground: var(--palette-warm-gray-900);
+  --card: var(--palette-white);
+  --card-foreground: var(--palette-warm-gray-900);
+  --popover: var(--palette-white);
+  --popover-foreground: var(--palette-warm-gray-900);
+  --primary: var(--palette-charcoal);
+  --primary-foreground: var(--palette-ivory);
+  --secondary: var(--palette-off-white);
+  --secondary-foreground: var(--palette-charcoal);
+  --muted: var(--palette-off-white);
+  --muted-foreground: var(--palette-warm-gray-500);
+  --accent: var(--palette-ivory);
+  --accent-foreground: var(--palette-charcoal);
+  --destructive: var(--palette-brick);
+  --border: var(--palette-warm-gray-200);
+  --input: var(--palette-warm-gray-200);
+  --ring: var(--palette-brand-taupe);
+  --radius: 0.625rem;
+}
 
-  /** 한글, 영문, 숫자에 Pretendard를 쓰고 로딩 중에는 시스템 글꼴을 사용한다. */
-  --font-club: var(--typeface-pretendard);
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
