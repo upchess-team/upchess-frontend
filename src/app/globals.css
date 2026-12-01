@@ -6,6 +6,9 @@
 
 /** 화면에서는 용도에 맞는 Tailwind 클래스로 원본값을 사용한다. */
 @theme inline {
+  --container-site: 80rem;
+  --background-image-hero-lighting: radial-gradient(ellipse 52% 46svh at 69% 47svh, var(--palette-hero-light), transparent);
+  --color-hero: var(--palette-hero-paper);
   --color-muted: var(--muted);
   --font-heading: var(--typeface-pretendard);
   --font-sans: var(--typeface-pretendard);
