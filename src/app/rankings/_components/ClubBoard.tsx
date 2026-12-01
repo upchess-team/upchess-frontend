@@ -9,8 +9,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError } from "@/shared/api/client";
 import { logout } from "@/domains/session/api/mutations";
 import { sessionQuery, fetchProfile } from "@/domains/session/api/queries";
-import { clubKey, rankingsQuery } from "@/domains/club/api/queries";
-import { LoginDialog } from "./LoginDialog";
+import { rankingsQuery } from "@/domains/club/api/queries";
+import { LoginDialog } from "../../_components/LoginDialog";
 import { Settings } from "./Settings";
 import { Promotions } from "./Promotions";
 
@@ -45,14 +45,12 @@ export function ClubBoard() {
 
   useEffect(() => {
     function clearSession() {
-      cache.setQueryData(sessionQuery.queryKey, null);
-      cache.removeQueries({ queryKey: clubKey });
       setDialog(null);
       setPage(1);
     }
     window.addEventListener("club-session-ended", clearSession);
     return () => window.removeEventListener("club-session-ended", clearSession);
-  }, [cache]);
+  }, []);
 
   async function signOut() {
     setLeaving(true);
