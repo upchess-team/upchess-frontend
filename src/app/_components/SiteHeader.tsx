@@ -9,7 +9,7 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="flex h-20 shrink-0 items-center justify-between gap-4 border-b border-foreground/15">
+    <header className="flex h-20 shrink-0 items-center justify-between gap-4">
       <Link className="flex shrink-0 items-center gap-2 sm:gap-3" href="/" aria-label="UPCHESS 홈">
         <Image className="size-9 mix-blend-multiply sm:size-11" src="/icon.svg" width={44} height={44} alt="" />
         <span className="text-base font-semibold tracking-widest sm:text-xl">UPCHESS</span>
