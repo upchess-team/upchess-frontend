@@ -27,7 +27,7 @@ export function SiteHeader() {
         aria-label="UPCHESS 홈"
       >
         <BrandSymbol />
-        <span className="max-[479px]:sr-only text-base font-semibold tracking-widest sm:text-xl">
+        <span className="max-md:sr-only text-base font-semibold tracking-widest sm:text-xl">
           UPCHESS
         </span>
       </Link>
@@ -44,6 +44,7 @@ export function SiteHeader() {
             aria-orientation={undefined}
           >
             {[
+              { href: "/#visit", label: "모임 안내" },
               { href: "/rankings", label: "클럽 랭킹" },
               { href: "/matches", label: "경기 기록" },
             ].map(({ href, label }) => (
@@ -66,7 +67,7 @@ export function SiteHeader() {
       </nav>
       <div className="col-start-3 row-start-1 flex min-w-0 items-center justify-self-end sm:gap-2">
         {session.data ? (
-          <span className="max-sm:max-w-[27vw] truncate text-sm font-medium">
+          <span className="max-w-[12vw] truncate text-sm font-medium">
             {session.data.nickname || session.data.email}
           </span>
         ) : (

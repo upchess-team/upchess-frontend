@@ -2,6 +2,8 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
+import { buttonVariants } from "@/shared/ui/button";
 import {
   Component,
   useCallback,
@@ -32,7 +34,7 @@ class SceneBoundary extends Component<
   }
 }
 
-/** 왼쪽 여백을 비워 두고, 표시 가능한 환경에서만 장식용 폰을 회전시킨다. */
+/** 클럽 소개와 모임 안내를 표시하고, 가능한 환경에서만 장식용 폰을 회전시킨다. */
 export function HomeHero() {
   const container = useRef<HTMLDivElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
@@ -76,10 +78,26 @@ export function HomeHero() {
   return (
     <div
       ref={container}
-      aria-hidden="true"
-      className="relative -mt-20 h-svh sm:-mt-26 min-h-96 max-h-[64rem] overflow-hidden"
+      className="relative -mt-20 flex min-h-[44rem] flex-col overflow-hidden pt-28 sm:-mt-26 sm:pt-36 lg:h-svh lg:min-h-[36rem] lg:max-h-[64rem] lg:justify-center lg:pt-0"
     >
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-[88%] select-none sm:w-3/4 lg:-right-[3%] lg:w-[62%]">
+      <div className="relative z-10 lg:w-1/2">
+        <h1 className="text-5xl font-semibold tracking-tight sm:text-7xl lg:text-8xl">
+          UPCHESS
+        </h1>
+        <p className="mt-5 text-xl leading-relaxed break-keep sm:text-2xl">
+          부산 금정구의 주말 체스 클럽
+        </p>
+        <Link
+          href="/#visit"
+          className={buttonVariants({ size: "lg", className: "mt-8" })}
+        >
+          모임 안내
+        </Link>
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative ml-auto h-96 w-[88%] select-none sm:h-[28rem] sm:w-3/4 lg:absolute lg:inset-y-0 lg:-right-[3%] lg:h-auto lg:w-[62%]"
+      >
         <div
           className={`absolute inset-0 flex items-center justify-center ${ready && motionAllowed && !failed ? "invisible" : "visible"}`}
         >
