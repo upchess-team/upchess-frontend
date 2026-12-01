@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import clubLogo from "../../../design-decisions/assets/brand/logo.png";
 import { cn } from "cn";
 import { buttonVariants } from "@/shared/ui/button";
 import { Item, ItemActions, ItemContent, ItemMedia } from "@/shared/ui/item";
@@ -17,7 +16,7 @@ export function SiteHeader() {
         <ItemContent>
           <Link className="w-fit" href="/" aria-label="UPCHESS 홈">
             <ItemMedia variant="image">
-              <Image src={clubLogo} width={40} height={40} alt="UPCHESS" />
+              <Image src="/icon.svg" width={40} height={40} alt="" />
             </ItemMedia>
           </Link>
         </ItemContent>

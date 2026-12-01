@@ -35,20 +35,20 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 :root {
-  --background: var(--palette-off-white);
-  --foreground: var(--palette-warm-gray-900);
+  --background: var(--palette-brand-paper);
+  --foreground: var(--palette-brand-ink);
   --card: var(--palette-white);
-  --card-foreground: var(--palette-warm-gray-900);
+  --card-foreground: var(--palette-brand-ink);
   --popover: var(--palette-white);
-  --popover-foreground: var(--palette-warm-gray-900);
-  --primary: var(--palette-charcoal);
-  --primary-foreground: var(--palette-ivory);
+  --popover-foreground: var(--palette-brand-ink);
+  --primary: var(--palette-brand-ink);
+  --primary-foreground: var(--palette-brand-paper);
   --secondary: var(--palette-off-white);
-  --secondary-foreground: var(--palette-charcoal);
+  --secondary-foreground: var(--palette-brand-ink);
   --muted: var(--palette-off-white);
   --muted-foreground: var(--palette-warm-gray-500);
   --accent: var(--palette-ivory);
-  --accent-foreground: var(--palette-charcoal);
+  --accent-foreground: var(--palette-brand-ink);
   --destructive: var(--palette-brick);
   --border: var(--palette-warm-gray-200);
   --input: var(--palette-warm-gray-200);

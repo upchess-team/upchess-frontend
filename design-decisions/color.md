@@ -1,6 +1,19 @@
 # 브랜드 색상
 
-2026-11-27 확정. [공식 로고](assets/brand/logo.svg)의 채움색을 기준으로 한다.
+## 서비스 기본 색상
+
+2026-12-01 적용. [서비스 심볼](../src/app/icon.svg)의 잉크색과 바탕색을 화면과 기본 버튼에 사용한다.
+
+| 색상 | HEX | 용도 | 원본 토큰 |
+|---|---|---|---|
+| 잉크색 | `#151515` | 본문 글자, 기본 버튼 배경 | `--palette-brand-ink` |
+| 바탕색 | `#FCFBFB` | 화면 배경, 기본 버튼 글자 | `--palette-brand-paper` |
+
+화면에는 `bg-background`와 `text-foreground`를 사용하고, 기본 버튼에는 `bg-primary`와 `text-primary-foreground`를 사용한다.
+
+## 이전 로고의 팔레트
+
+2026-11-27 확정한 [이전 로고](assets/brand/logo.svg)의 채움색과 배경 그라데이션을 기록한다.
 
 | 쓰임 | HEX | RGB |
 |---|---|---|
