@@ -2,6 +2,8 @@
 
 Next.js App Router, TypeScript, Tailwind CSS를 사용합니다. 서버 데이터는 TanStack Query로 관리하고 NestJS API는 openapi-fetch로 호출합니다.
 
+폴더 구조와 코드 배치 기준은 [프로젝트 아키텍처](AGENTS.md#프로젝트-아키텍처)를 참고하세요.
+
 ## 로컬 실행
 
 Node.js 22.12 이상과 pnpm 10.33.0 환경에서 다음 명령을 실행합니다.
@@ -24,10 +26,3 @@ pnpm dev
 pnpm typecheck
 pnpm build
 ```
-
-## 폴더 구조
-
-- src/app에는 페이지, 레이아웃, 전역 스타일과 Provider를 둡니다.
-- src/app/_components에는 홈 화면 컴포넌트와 화면 전용 훅을 둡니다.
-- src/domains에는 클럽 업무 규칙과 세션·클럽 API를 둡니다. 각 도메인의 api/queries.ts에서 queryOptions로 조회 키와 조회 함수를 함께 정의합니다.
-- src/shared/api에는 API 클라이언트와 생성된 타입을, src/shared/ui에는 공통 UI를 둡니다.
