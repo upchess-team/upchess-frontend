@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandSymbol } from "./BrandSymbol";
 import { useQuery } from "@tanstack/react-query";
 import { sessionQuery } from "@/domains/session/api/queries";
 import { Tabs, TabsList, TabsTrigger } from "@/shared/ui/tabs";
@@ -19,6 +20,17 @@ export function SiteHeader() {
   const session = useQuery(sessionQuery);
   return (
     <header className="pointer-events-none sticky top-4 z-20 mt-4 grid h-16 w-full shrink-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 px-2 min-[400px]:px-4 [&>*]:pointer-events-auto sm:top-6 sm:mt-6 sm:h-20 sm:px-8">
+      <Link
+        className="col-start-1 row-start-1 flex items-center justify-self-start gap-2 text-foreground transition-colors duration-200 ease-out hover:text-foreground/70 focus-visible:text-foreground/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current motion-reduce:transition-none sm:gap-3"
+        href="/"
+        aria-label="UPCHESS 홈"
+      >
+        <BrandSymbol />
+        <span
+          aria-hidden="true"
+          className="hidden aspect-[4236/715] w-24 shrink-0 bg-current mask-[url('/hero/upchess.svg')] mask-contain mask-no-repeat md:block"
+        />
+      </Link>
       <nav
         className="col-start-2 row-start-1 flex items-center justify-self-center"
         aria-label="주 메뉴"

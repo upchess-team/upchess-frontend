@@ -6,11 +6,18 @@
 
 /** 화면에서는 용도에 맞는 Tailwind 클래스로 원본값을 사용한다. */
 @theme inline {
-  --background-image-hero-dots: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--palette-brand-ink) 22%, transparent) 1.2px,
-    transparent 1.65px
-  );
+  --color-page: var(--palette-hero-paper);
+  --background-image-page-pattern:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--palette-brand-ink) 22%, transparent) 1.2px,
+      transparent 1.65px
+    ),
+    radial-gradient(
+      ellipse 52% 46svh at 69% 47svh,
+      var(--palette-hero-light),
+      transparent
+    );
   --color-muted: var(--muted);
   --font-heading: var(--typeface-pretendard);
   --font-sans: var(--typeface-pretendard);
@@ -42,9 +49,9 @@
 :root {
   --background: var(--palette-brand-paper);
   --foreground: var(--palette-brand-ink);
-  --card: var(--palette-white);
+  --card: var(--palette-cloud-dancer);
   --card-foreground: var(--palette-brand-ink);
-  --popover: var(--palette-white);
+  --popover: var(--palette-cloud-dancer);
   --popover-foreground: var(--palette-brand-ink);
   --primary: var(--palette-brand-ink);
   --primary-foreground: var(--palette-brand-paper);
@@ -66,7 +73,11 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-page bg-page-pattern text-foreground;
+    background-size:
+      23px 23px,
+      100% 100%;
+    background-repeat: repeat, no-repeat;
   }
   html {
     @apply font-sans;
