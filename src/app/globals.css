@@ -6,6 +6,11 @@
 
 /** 화면에서는 용도에 맞는 Tailwind 클래스로 원본값을 사용한다. */
 @theme inline {
+  --background-image-hero-dots: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--palette-brand-ink) 22%, transparent) 1.2px,
+    transparent 1.65px
+  );
   --color-muted: var(--muted);
   --font-heading: var(--typeface-pretendard);
   --font-sans: var(--typeface-pretendard);

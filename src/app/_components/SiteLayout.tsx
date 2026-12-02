@@ -13,7 +13,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     <div
       className={
         isHome
-          ? "flex min-h-dvh flex-col bg-(color:--palette-hero-paper) bg-[radial-gradient(ellipse_52%_46svh_at_69%_47svh,var(--palette-hero-light),transparent)]"
+          ? "@container flex min-h-dvh flex-col bg-(color:--palette-hero-paper) bg-[radial-gradient(ellipse_52%_46svh_at_69%_47svh,var(--palette-hero-light),transparent)]"
           : "flex min-h-dvh flex-col"
       }
     >
