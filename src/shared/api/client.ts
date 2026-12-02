@@ -1,8 +1,7 @@
 import createClient from "openapi-fetch";
 import type { paths } from "./schema";
 
-const baseUrl = process.env.NEXT_PUBLIC_API_ORIGIN ?? "http://localhost:3001";
-const options = { baseUrl, credentials: "include" as const };
+const options = { credentials: "same-origin" as const };
 let token: string | null = null;
 let generation = 0;
 let signingOut = false;

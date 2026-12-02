@@ -14,7 +14,7 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-기본 프론트엔드 주소는 http://localhost:3000 입니다. 백엔드 포트를 변경하면 .env.local의 NEXT_PUBLIC_API_ORIGIN도 변경합니다. 명세에 /api 경로가 포함되어 있으므로 이 값에는 origin만 입력합니다.
+기본 프론트엔드 주소는 http://localhost:3000 입니다. 브라우저는 현재 프론트엔드 주소의 `/api/*`를 호출하고, Next.js는 같은 경로로 NestJS에 요청을 전달합니다. `NEXT_PUBLIC_API_ORIGIN`에는 백엔드의 origin만 입력합니다. 로컬에서 백엔드 포트를 바꾸면 `.env.local`의 값을 변경하고, 운영에서 값을 바꾸면 프론트엔드를 다시 배포합니다.
 
 ## API 타입 갱신
 
