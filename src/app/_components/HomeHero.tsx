@@ -1,5 +1,7 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
+import { sessionQuery } from "@/domains/session/api/queries";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import dynamic from "next/dynamic";
@@ -36,8 +38,9 @@ class SceneBoundary extends Component<
   }
 }
 
-/** 클럽 소개와 모임 안내를 표시하고, 가능한 환경에서만 장식용 폰을 회전시킨다. */
+/** 클럽 소개와 세션별 이동 링크를 표시하고, 가능한 환경에서만 장식용 폰을 회전시킨다. */
 export function HomeHero() {
+  const session = useQuery(sessionQuery);
   const container = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
@@ -115,10 +118,10 @@ export function HomeHero() {
           부산 금정구의 주말 체스 클럽
         </p>
         <Link
-          href="/#visit"
+          href={session.data ? "/rankings" : "/login"}
           className={buttonVariants({ size: "lg", className: "mt-8" })}
         >
-          모임 안내
+          {session.data ? "클럽 랭킹 보기" : "로그인"}
         </Link>
       </div>
       <div
