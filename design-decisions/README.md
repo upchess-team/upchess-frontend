@@ -4,6 +4,7 @@
 - [브랜드 색상](color.md)
 - [기본 글꼴](typography.md)
 - [홈 히어로](hero.md)
+- [홈 본문과 섹션 모션](home-sections.md)
 
 ## UI 기반
 

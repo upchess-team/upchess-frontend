@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { HomeHero } from "./_components/HomeHero";
 import { VisitSection } from "./_components/VisitSection";
+import { ClubIntroduction } from "./_components/ClubIntroduction";
+import { DirectionsSection } from "./_components/DirectionsSection";
+import { ClubValues } from "./_components/ClubValues";
 
 export const metadata: Metadata = {
   title: "UPCHESS | 부산 금정구의 주말 체스 클럽",
@@ -12,7 +15,10 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
+      <ClubIntroduction />
       <VisitSection />
+      <DirectionsSection />
+      <ClubValues />
     </>
   );
 }
